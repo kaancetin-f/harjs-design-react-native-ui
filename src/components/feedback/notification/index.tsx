@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { Pressable, ScrollView, useWindowDimensions, View } from "react-native";
+import React, { useContext, useEffect, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import type { ViewStyle } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type IProps from "./IProps";
 import { space } from "../../../assets/tokens/primitives";
+import { InsetsContext } from "../../../libs/core/application/contexts/Insets";
 import useLocale from "../../../libs/core/application/hooks/useLocale";
 import NotificationEN from "../../../libs/core/application/locales/notification/en";
 import NotificationTR from "../../../libs/core/application/locales/notification/tr";
-import Insets from "../../../libs/infrastructure/shared/overlay/Insets";
 import { getStackLayer, isStacked } from "./helpers";
 import Item from "./Item";
 import useStyles, { WIDTH } from "./styles";
@@ -21,7 +20,7 @@ const List: React.FC<IProps> = ({ items, direction, onClose, onPause, config }) 
   // hooks
   const styles = useStyles();
   const t = useLocale(config?.locale, NotificationTR, NotificationEN);
-  const insets = useSafeAreaInsets();
+  const insets = useContext(InsetsContext);
   const window = useWindowDimensions();
 
   // variables
@@ -99,9 +98,10 @@ const List: React.FC<IProps> = ({ items, direction, onClose, onPause, config }) 
 
 const Notification: React.FC<IProps> = (props) =>
   props.items.length === 0 ? null : (
-    <Insets style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}>
+    // Web sürümü pointerEvents prop'unu iletmez; stil olarak verilir ki arkasındaki sayfa dokunulur kalsın
+    <View style={[StyleSheet.absoluteFill, { pointerEvents: "box-none" }]}>
       <List {...props} />
-    </Insets>
+    </View>
   );
 
 List.displayName = "Notification.List";

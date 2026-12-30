@@ -1,11 +1,14 @@
 import React, { useState } from "react";
 import type { ReactNode } from "react";
-import { Pressable, View } from "react-native";
+import { Animated, Pressable, View } from "react-native";
 import type { StyleProp, TextStyle, ViewStyle } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
 import { radius, space } from "../../../assets/tokens/primitives";
+import { duration, ease } from "../../../assets/tokens/scale";
 import { GraphicContext } from "../../../libs/core/application/contexts/Graphic";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
 import useTheme from "../../../libs/core/application/hooks/useTheme";
+import useTransition from "../../../libs/core/application/hooks/useTransition";
+import Motion from "../../../libs/infrastructure/shared/Motion";
 import TextContent from "../../../libs/infrastructure/shared/TextContent";
 import { useTones } from "../../../libs/infrastructure/shared/TONES";
 import type { BorderRadiuses, Color } from "../../../libs/infrastructure/types";
@@ -13,7 +16,7 @@ import Spinner from "../../feedback/spinner";
 import Checkbox from "../../form/checkbox/Control";
 import { Icon } from "../../icons";
 import type { ITreeViewConfig, TreeViewSize } from "./Props";
-import useStyles, { CHECK_SIZE, TREE_SIZE, enterAnimation, turnTransition } from "./styles";
+import useStyles, { CHECK_SIZE, ENTER_FROM, TREE_SIZE } from "./styles";
 
 interface IRowProps {
   children: ReactNode;
@@ -75,6 +78,11 @@ const Row: React.FC<IRowProps> = ({
   const styles = useStyles();
   const tone = useTones().color[color];
   const reducedMotion = useReducedMotion();
+  const turn = useTransition(open ? 1 : 0, {
+    duration: duration[220],
+    curve: ease.standard,
+    animated: !reducedMotion,
+  });
 
   // variables
   const metrics = TREE_SIZE[size];
@@ -106,10 +114,15 @@ const Row: React.FC<IRowProps> = ({
     if (open && icons?.collapse) return icons.collapse;
     return (
       <Animated.View
-        style={[
-          { transform: [{ rotate: open && !icons?.collapse ? "90deg" : "0deg" }] },
-          reducedMotion ? undefined : turnTransition,
-        ]}
+        style={{
+          transform: [
+            {
+              rotate: icons?.collapse
+                ? "0deg"
+                : turn.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "90deg"] }),
+            },
+          ],
+        }}
       >
         {icons?.expand ?? <Icon icon="CaretRight" />}
       </Animated.View>
@@ -117,7 +130,15 @@ const Row: React.FC<IRowProps> = ({
   };
 
   return (
-    <Animated.View style={[_rowStyle, enters && !reducedMotion ? enterAnimation : undefined]}>
+    <Motion
+      visible
+      appear={enters}
+      animated={!reducedMotion}
+      from={ENTER_FROM}
+      duration={duration[220]}
+      curve={ease.standard}
+      style={_rowStyle}
+    >
       {guide
         ? Array.from({ length: level }, (_, index) => (
             <View
@@ -188,7 +209,7 @@ const Row: React.FC<IRowProps> = ({
           <TextContent style={_textStyle}>{children}</TextContent>
         </Pressable>
       </GraphicContext.Provider>
-    </Animated.View>
+    </Motion>
   );
 };
 

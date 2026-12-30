@@ -1,4 +1,3 @@
-import { cubicBezier } from "react-native-reanimated";
 import { space, stroke } from "../../../assets/tokens/primitives";
 import { duration, ease, size } from "../../../assets/tokens/scale";
 import createStyles, { textStyles, viewStyles } from "../../../libs/infrastructure/shared/createStyles";
@@ -18,19 +17,19 @@ export const MODAL_WIDTH: Record<Exclude<ModalSize, "full">, number> = {
 /** Bundan dar ekranlar telefon sayılır. */
 export const TABLET_WIDTH = 768;
 
-export const motion = {
-  transitionProperty: ["transform", "opacity"] as ("transform" | "opacity")[],
-  transitionDuration: [duration[260], duration[200]],
-  transitionTimingFunction: [cubicBezier(...ease.emphasized), "ease" as const],
-};
+/** Panelin açılışı; Popup Confirm de aynısını kullanır. */
+export const MOTION = {
+  from: { opacity: 0, y: space[8], scale: 0.98 },
+  duration: duration[260],
+  curve: ease.emphasized,
+  fade: duration[200],
+} as const;
 
 const useStyles = createStyles((theme) => ({
   ...viewStyles({
     frame: { flex: 1, alignItems: "center", justifyContent: "center" },
     panel: { ...floating(theme), maxWidth: "100%", maxHeight: "100%", overflow: "hidden" },
     full: { width: "100%", height: "100%" },
-    entered: { opacity: 1, transform: [{ translateY: 0 }, { scale: 1 }] },
-    exited: { opacity: 0, transform: [{ translateY: space[8] }, { scale: 0.98 }] },
     header: {
       flexDirection: "row",
       alignItems: "flex-start",

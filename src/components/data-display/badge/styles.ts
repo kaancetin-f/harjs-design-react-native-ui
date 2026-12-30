@@ -56,17 +56,8 @@ export const BADGE_SIZE: Record<Sizes, BadgeSize> = {
 
 export const BADGE_ICON = iconSize.xs;
 
-/** Bilgi durumundaki noktadan yayılan halka. */
-export const pulse = {
-  animationName: {
-    from: { opacity: 0.55, transform: [{ scale: 1 }] },
-    "70%": { opacity: 0, transform: [{ scale: 2.5 }] },
-    to: { opacity: 0, transform: [{ scale: 2.5 }] },
-  },
-  animationDuration: duration[1400],
-  animationIterationCount: "infinite",
-  animationTimingFunction: "ease-out",
-} as const;
+/** Bilgi durumundaki noktadan yayılan halka; turun son %30'unda beklemededir. */
+export const PULSE = { duration: duration[1400], opacity: 0.55, scale: 2.5, rest: 0.7 } as const;
 
 const useStyles = createStyles((theme) => ({
   ...viewStyles({

@@ -1,19 +1,19 @@
 import React from "react";
 import { ScrollView, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import Animated from "react-native-reanimated";
 import type IProps from "./IProps";
 import { radius, space } from "../../../assets/tokens/primitives";
 import { iconSize } from "../../../assets/tokens/scale";
 import useLocale from "../../../libs/core/application/hooks/useLocale";
 import ModalEN from "../../../libs/core/application/locales/modal/en";
 import ModalTR from "../../../libs/core/application/locales/modal/tr";
+import Motion from "../../../libs/infrastructure/shared/Motion";
 import Overlay from "../../../libs/infrastructure/shared/overlay";
 import TextContent from "../../../libs/infrastructure/shared/TextContent";
 import Button from "../../form/button/Button";
 import { Icon } from "../../icons";
 import Popover from "../popover";
-import useStyles, { MODAL_WIDTH, motion, TABLET_WIDTH } from "./styles";
+import useStyles, { MODAL_WIDTH, MOTION, TABLET_WIDTH } from "./styles";
 
 const Modal: React.FC<IProps> = ({
   children,
@@ -73,9 +73,7 @@ const Modal: React.FC<IProps> = ({
           full
             ? styles.full
             : { width: viewport.width >= TABLET_WIDTH ? MODAL_WIDTH[size as keyof typeof MODAL_WIDTH] : "100%" },
-          entered ? styles.entered : styles.exited,
           style,
-          animated ? (motion as ViewStyle) : undefined,
         ];
 
         return (
@@ -91,7 +89,10 @@ const Modal: React.FC<IProps> = ({
               },
             ]}
           >
-            <Animated.View
+            <Motion
+              visible={entered}
+              animated={animated}
+              {...MOTION}
               role="dialog"
               accessibilityViewIsModal
               accessibilityLabel={title ?? description}
@@ -127,7 +128,7 @@ const Modal: React.FC<IProps> = ({
               )}
 
               {footer ? <View style={styles.footer}>{footer}</View> : null}
-            </Animated.View>
+            </Motion>
           </View>
         );
       }}

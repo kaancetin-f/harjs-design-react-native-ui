@@ -1,4 +1,3 @@
-import { cubicBezier } from "react-native-reanimated";
 import { radius, space } from "../../../assets/tokens/primitives";
 import { duration, ease } from "../../../assets/tokens/scale";
 import { fontSize, lineHeight } from "../../../assets/tokens/typography";
@@ -51,21 +50,7 @@ const createColors = (theme: Theme): Record<Color, ProgressColors> => {
   };
 };
 
-export const fillTransition = {
-  transitionProperty: "width",
-  transitionDuration: duration[240],
-  transitionTimingFunction: cubicBezier(...ease.emphasized),
-} as const;
-
-export const shine = {
-  animationName: {
-    from: { transform: [{ translateX: "-130%" }] },
-    to: { transform: [{ translateX: "240%" }] },
-  },
-  animationDuration: duration[2400],
-  animationTimingFunction: "ease-in-out",
-  animationIterationCount: "infinite",
-} as const;
+export const SHINE = { range: [-1.3, 2.4], duration: duration[2400], curve: ease.inOut } as const;
 
 const useStyles = createStyles((theme) => {
   const highlight = COLOR.Alpha(theme.color.textOnDark, 50);
@@ -92,7 +77,7 @@ const useStyles = createStyles((theme) => {
       },
       labelIdle: { right: undefined, left: 0 },
       circle: { alignItems: "center", justifyContent: "center" },
-      ring: { position: "absolute", transform: [{ rotate: "-90deg" }] },
+      ring: { position: "absolute" },
     }),
     ...textStyles({
       text: { ...theme.font("interface", "strong"), fontSize: fontSize[12], lineHeight: lineHeight[16] },

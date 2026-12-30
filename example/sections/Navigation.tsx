@@ -76,7 +76,7 @@ export default function Navigation() {
         <Steps steps={STEPS} config={{ locale: "en" }} />
         <Steps steps={STEPS} variant="vertical" config={{ locale: "en", theme: { completed: "green" } }} />
         <Steps
-          steps={STEPS.map((step) => ({ ...step, icon: "Document" as const }))}
+          steps={STEPS.map((step) => ({ ...step, icon: "File" as const }))}
           config={{ locale: "en", header: true }}
         />
       </Section>

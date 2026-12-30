@@ -1,18 +1,10 @@
 import { radius, space } from "../../../assets/tokens/primitives";
-import { duration, size } from "../../../assets/tokens/scale";
+import { duration, ease, size } from "../../../assets/tokens/scale";
 import COLOR from "../../../libs/infrastructure/shared/COLOR";
 import createStyles, { viewStyles } from "../../../libs/infrastructure/shared/createStyles";
 
 // Parlama iki kutu genişliğindedir ve soldan sağa bir kutu boyu dışarıdan gelir
-export const shine = {
-  animationName: {
-    from: { transform: [{ translateX: "-75%" }] },
-    to: { transform: [{ translateX: "25%" }] },
-  },
-  animationDuration: duration[1600],
-  animationTimingFunction: "linear",
-  animationIterationCount: "infinite",
-} as const;
+export const SHINE = { range: [-0.75, 0.25], duration: duration[1600], curve: ease.linear } as const;
 
 const useStyles = createStyles(({ color }) => {
   const highlight = COLOR.Alpha(color.backgroundNeutralWeak, 32);

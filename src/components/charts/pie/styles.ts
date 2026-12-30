@@ -6,10 +6,20 @@ import createStyles, { textStyles, viewStyles } from "../../../libs/infrastructu
 export const PIE = { size: size[200], ring: space[8], inner: space[4] } as const;
 
 const useStyles = createStyles((theme) => ({
-  inner: theme.color.borderSubtle,
   ...viewStyles({
     root: { gap: space[16] },
     body: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space[32], rowGap: space[16] },
+    arc: { position: "absolute" },
+    inner: {
+      position: "absolute",
+      top: PIE.ring,
+      right: PIE.ring,
+      bottom: PIE.ring,
+      left: PIE.ring,
+      borderWidth: PIE.inner,
+      borderColor: theme.color.borderSubtle,
+      borderRadius: radius.full,
+    },
     legend: { flexGrow: 1, gap: space[8] },
     item: { flexDirection: "row", alignItems: "center", gap: space[8] },
     badge: { flexDirection: "row", minWidth: space[28], borderRadius: radius[4], overflow: "hidden" },

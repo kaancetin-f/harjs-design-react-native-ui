@@ -1,12 +1,12 @@
 import React, { useContext, useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
-import { KeyboardAvoidingView, Modal, Pressable, StyleSheet } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { EdgeInsets } from "react-native-safe-area-context";
-import { duration } from "../../../../assets/tokens/scale";
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, View } from "react-native";
+import { duration, ease } from "../../../../assets/tokens/scale";
+import { InsetsContext } from "../../../core/application/contexts/Insets";
+import type { Insets } from "../../../core/application/contexts/Insets";
+import useReducedMotion from "../../../core/application/hooks/useReducedMotion";
 import createStyles, { viewStyles } from "../createStyles";
-import Insets from "./Insets";
+import Motion from "../Motion";
 import LayerSlot from "./LayerSlot";
 import { LayerContext, pushOverlay } from "./stack";
 import type { LayerName } from "./stack";
@@ -17,7 +17,7 @@ export type OverlayFrame = {
   entered: boolean;
   /** Hareketi azalt açıkken geçiş uygulanmaz. */
   animated: boolean;
-  insets: EdgeInsets;
+  insets: Insets;
   viewport: { width: number; height: number };
 };
 
@@ -39,12 +39,10 @@ const useStyles = createStyles((theme) =>
   viewStyles({
     fill: { flex: 1 },
     scrim: { ...StyleSheet.absoluteFill, backgroundColor: theme.color.transparentOverlay },
-    visible: { opacity: 1 },
-    hidden: { opacity: 0 },
   }),
 );
 
-const fade = { transitionProperty: "opacity", transitionDuration: duration[200], transitionTimingFunction: "ease" } as const;
+const HIDDEN = { opacity: 0 };
 
 const ORIENTATIONS = ["portrait", "portrait-upside-down", "landscape", "landscape-left", "landscape-right"] as const;
 
@@ -56,15 +54,20 @@ const Surface: React.FC<SurfaceProps> = ({ entered, id, scrim, onOutsidePress, c
 
   // hooks
   const styles = useStyles();
-  const insets = useSafeAreaInsets();
+  const insets = useContext(InsetsContext);
   const animated = !useReducedMotion();
 
   return (
     <>
       {scrim ? (
-        <Animated.View
+        <Motion
           aria-hidden
-          style={[styles.scrim, entered ? styles.visible : styles.hidden, animated ? fade : undefined]}
+          visible={entered}
+          animated={animated}
+          from={HIDDEN}
+          duration={duration[200]}
+          curve={ease.css}
+          style={styles.scrim}
         />
       ) : null}
       <KeyboardAvoidingView
@@ -130,11 +133,11 @@ const Overlay: React.FC<OverlayProps> = ({
         if (!layers.loading) onRequestClose();
       }}
     >
-      <Insets>
+      <View style={{ flex: 1 }}>
         <Surface id={id} entered={entered} {...surface}>
           {children}
         </Surface>
-      </Insets>
+      </View>
     </Modal>
   );
 };

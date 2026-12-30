@@ -1,6 +1,8 @@
 import type { ReactElement, ReactNode } from "react";
+import type { ICON_IMAGES } from "../../../assets/images";
 
 export type { CodeToken, CodeTokenKind, Highlighter } from "../../../components/data-display/typography/code/highlight";
+export type { Insets } from "../../core/application/contexts/Insets";
 export type { FontConfig, FontMap, Theme, ThemeMode, ThemePreference } from "../../core/application/contexts/theme";
 
 export type Variants = "filled" | "surface" | "surface-borderless" | "outlined" | "dashed" | "borderless";
@@ -49,114 +51,8 @@ export interface TabProps {
 
 export type PieChartDataType = { text: string; value: number };
 
-export type Icons =
-  | "Add"
-  | "ArrowDown"
-  | "ArrowDownUp"
-  | "ArrowLeft"
-  | "ArrowRight"
-  | "ArrowUp"
-  | "Bold"
-  | "BulletList"
-  | "Calendar"
-  | "CameraReels"
-  | "CaretDoubleLeft"
-  | "CaretDoubleRight"
-  | "CaretLeft"
-  | "CaretRight"
-  | "Check"
-  | "CheckAll"
-  | "CheckCircle"
-  | "CheckCircle-Fill"
-  | "ChevronBarLeft"
-  | "ChevronBarRight"
-  | "ChevronDown"
-  | "ChevronExpand"
-  | "ChevronUp"
-  | "Circle"
-  | "Clock"
-  | "CloseCircle"
-  | "CloseSquare"
-  | "CloudUpload-Fill"
-  | "Columns"
-  | "CreditCard"
-  | "Dash"
-  | "Document"
-  | "Download"
-  | "ExclamationCircle"
-  | "ExclamationDiamond-Fill"
-  | "Export"
-  | "Eye-Fill"
-  | "File"
-  | "FileAudio"
-  | "FileCode"
-  | "FileEarmark-Fill"
-  | "FileImage"
-  | "FileSvg"
-  | "FileTypeCsv"
-  | "FileTypeDoc"
-  | "FileTypeDocx"
-  | "FileTypeHtml"
-  | "FileTypeJson"
-  | "FileTypePdf"
-  | "FileTypePptx"
-  | "FileTypeTxt"
-  | "FileTypeXls"
-  | "FileTypeXlsx"
-  | "FileTypeXml"
-  | "FileTypeZip"
-  | "FileVideo"
-  | "Filter"
-  | "Floppy-Fill"
-  | "Folder"
-  | "Front"
-  | "GripVertical"
-  | "Import"
-  | "Inbox-Fill"
-  | "Info"
-  | "Information-Circle-Fill"
-  | "Italic"
-  | "NumberList"
-  | "Spinner"
-  | "Strikethrough"
-  | "TextAlingCenter"
-  | "TextAlingLeft"
-  | "TextAlingRight"
-  | "DotsThree"
-  | "SquaresFour"
-  | "ListBullets"
-  | "Envelope"
-  | "Bell"
-  | "MagnifyingGlass"
-  | "User"
-  | "ThreeDotsVertical"
-  | "TickCircle"
-  | "Trash-Fill"
-  | "Underline"
-  | "Upload"
-  | "Warning"
-  | "Warning-Fill"
-  | "X"
-  | "XCircle"
-  | "XCircle-Fill"
-  | "Eye"
-  | "EyeSlash"
-  | "Lock"
-  | "Trash"
-  | "UserPlus"
-  | "UserMinus"
-  | "LinkSimple"
-  | "Copy"
-  | "ShieldWarning"
-  | "UsersThree"
-  | "Star-Fill"
-  | "Heart-Fill"
-  | "ArrowUUpLeft"
-  | "ArrowUUpRight"
-  | "TextHOne"
-  | "TextHTwo"
-  | "TextHThree"
-  | "Quotes";
+/** Icons drawn by the components themselves. An app shows its own icons with its own elements. */
+export type Icons = keyof typeof ICON_IMAGES;
 
 /** An option of Select and Input.Phone. */
 export type Option = { value: string | number | null; text: string };
@@ -286,7 +182,8 @@ export interface StepProps {
   title: string;
   description?: string;
   content: ReactNode;
-  icon?: Icons;
+  /** Name of a package icon or your own element. */
+  icon?: Icons | ReactElement;
 }
 
 /** Views of Calendar. */

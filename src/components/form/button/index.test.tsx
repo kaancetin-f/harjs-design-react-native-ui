@@ -54,7 +54,8 @@ test("ikon rengi ve boyutu butondan gelir", async () => {
     </Button>,
   );
   const icon = screen.getByTestId("icon", { includeHiddenElements: true });
-  expect(icon.props).toMatchObject({ width: 20, height: 20 });
+  expect(StyleSheet.flatten(icon.props.style)).toMatchObject({ width: 20, height: 20 });
+  expect(icon.props.tintColor).toBe("#ffffff");
 });
 
 test("upperCase metni büyütür", async () => {

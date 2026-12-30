@@ -1,7 +1,6 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
 import type IProps from "./IProps";
 import { iconSize } from "../../../assets/tokens/scale";
 import useLocale from "../../../libs/core/application/hooks/useLocale";
@@ -15,7 +14,9 @@ import type { Color, StepProps } from "../../../libs/infrastructure/types";
 import Button from "../../form/button/Button";
 import { Icon } from "../../icons";
 import { getStepStatus } from "./helpers";
-import useStyles, { progressTransition } from "./styles";
+import ProgressBar from "./ProgressBar";
+import StepIcon from "./StepIcon";
+import useStyles from "./styles";
 import useSteps from "./useSteps";
 
 const STATUS_TEXT = {
@@ -40,7 +41,6 @@ const Steps = <TData extends object>({
   const theme = useTheme();
   const styles = useStyles();
   const tones = useTones().color;
-  const reducedMotion = useReducedMotion();
   const t = useLocale(config?.locale, StepsTR, StepsEN);
   const { active, errors, goTo, isBlocked } = useSteps({
     count: steps.length,
@@ -76,7 +76,7 @@ const Steps = <TData extends object>({
     const isCurrent = status === "in-progress";
     const mark = isCurrent ? theme.color.iconOnDark : theme.color.iconPrimary;
     const content = step.icon ? (
-      <Icon icon={step.icon} size={iconSize.sm} color={mark} />
+      <StepIcon icon={step.icon} size={iconSize.sm} color={mark} />
     ) : (
       <View style={[styles.dot, { backgroundColor: mark }]} />
     );
@@ -149,7 +149,7 @@ const Steps = <TData extends object>({
           <View accessibilityLiveRegion="polite" style={styles.header}>
             {current.icon ? (
               <View aria-hidden style={[styles.circle, { borderColor: colors.current }]}>
-                <Icon icon={current.icon} size={iconSize.md} color={colors.current} />
+                <StepIcon icon={current.icon} size={iconSize.md} color={colors.current} />
               </View>
             ) : null}
             <View style={styles.headerCopy}>
@@ -158,12 +158,9 @@ const Steps = <TData extends object>({
             </View>
           </View>
           <View aria-hidden style={styles.track}>
-            <Animated.View
-              style={[
-                styles.bar,
-                { backgroundColor: colors.completed, width: `${((active + 1) / steps.length) * 100}%` },
-                reducedMotion ? undefined : progressTransition,
-              ]}
+            <ProgressBar
+              percent={((active + 1) / steps.length) * 100}
+              style={[styles.bar, { backgroundColor: colors.completed }]}
             />
           </View>
         </>

@@ -2,10 +2,10 @@ import React, { useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { Pressable, View } from "react-native";
 import type { AccessibilityState, GestureResponderEvent, StyleProp, ViewInstance, ViewStyle } from "react-native";
-import Animated, { cubicBezier } from "react-native-reanimated";
 import Overlay from ".";
-import { duration, ease } from "../../../../assets/tokens/scale";
+import { duration } from "../../../../assets/tokens/scale";
 import { space } from "../../../../assets/tokens/primitives";
+import Motion from "../Motion";
 import { arrowOffset, VIEWPORT_PADDING } from "./position";
 import type { Box, PlaceOptions, Placement, Side, Size } from "./position";
 
@@ -29,12 +29,10 @@ type AnchoredProps = {
   children: (info: { side: Side; arrow: number }) => ReactNode;
 };
 
-type TriggerProps = { disabled?: boolean; onPress?: (event: GestureResponderEvent) => void; accessibilityState?: AccessibilityState };
-
-const motion = {
-  transitionProperty: ["opacity", "transform"] as ("opacity" | "transform")[],
-  transitionDuration: duration[160],
-  transitionTimingFunction: cubicBezier(...ease.emphasized),
+type TriggerProps = {
+  disabled?: boolean;
+  onPress?: (event: GestureResponderEvent) => void;
+  accessibilityState?: AccessibilityState;
 };
 
 // Panel tetikleyiciden dışarı doğru açılır
@@ -104,14 +102,17 @@ const Anchored: React.FC<AnchoredProps> = ({
       >
         {({ entered, animated: motionAllowed, insets, viewport }) => {
           const ready = Boolean(box && panel && viewport.width > 0);
-          const placement =
-            box && panel && ready ? place({ trigger: box, panel, viewport, insets, gap }) : undefined;
+          const placement = box && panel && ready ? place({ trigger: box, panel, viewport, insets, gap }) : undefined;
           const visible = ready && entered;
           const moving = animated && motionAllowed;
-          const [x, y] = OFFSET[placement?.side ?? "bottom"];
+          const [x, y] = moving ? OFFSET[placement?.side ?? "bottom"] : [0, 0];
 
           return (
-            <Animated.View
+            <Motion
+              visible={visible}
+              animated={moving}
+              from={{ opacity: 0, x, y }}
+              duration={duration[160]}
               accessibilityViewIsModal
               accessibilityLabel={accessibilityLabel}
               accessibilityRole={accessibilityRole}
@@ -130,18 +131,15 @@ const Anchored: React.FC<AnchoredProps> = ({
                     viewport.height > 0
                       ? viewport.height - insets.top - insets.bottom - 2 * VIEWPORT_PADDING
                       : undefined,
-                  opacity: visible ? 1 : 0,
-                  transform: moving && !visible ? [{ translateX: x }, { translateY: y }] : [{ translateX: 0 }, { translateY: 0 }],
                 },
                 panelStyle,
-                moving ? motion : undefined,
               ]}
             >
               {children({
                 side: placement?.side ?? "bottom",
                 arrow: box && panel && placement ? arrowOffset(box, panel, placement) : 0,
               })}
-            </Animated.View>
+            </Motion>
           );
         }}
       </Overlay>

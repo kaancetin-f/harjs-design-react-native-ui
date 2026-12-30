@@ -24,8 +24,6 @@ const useStyles = createStyles((theme) => {
     ...viewStyles({
       frame: { flex: 1, alignItems: "center", justifyContent: "center" },
       panel: { ...floating(theme), width: "100%", maxWidth: WIDTH, maxHeight: "100%", overflow: "hidden" },
-      entered: { opacity: 1, transform: [{ translateY: 0 }, { scale: 1 }] },
-      exited: { opacity: 0, transform: [{ translateY: space[8] }, { scale: 0.98 }] },
       body: { flexDirection: "row", gap: space[16], padding: space[20] },
       mark: { height: lineHeight[24], justifyContent: "center" },
       content: { flex: 1, gap: space[4] },

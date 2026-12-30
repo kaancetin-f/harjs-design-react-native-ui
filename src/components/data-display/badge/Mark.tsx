@@ -1,10 +1,11 @@
 import React from "react";
 import { Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
 import type { Tone } from "../../../libs/infrastructure/shared/TONES";
 import type { Sizes } from "../../../libs/infrastructure/types";
-import useStyles, { BADGE_SIZE, pulse } from "./styles";
+import Pulse from "./Pulse";
+import useStyles, { BADGE_SIZE } from "./styles";
 
 type MarkProps = {
   tone: Tone;
@@ -42,11 +43,7 @@ const Mark: React.FC<MarkProps> = ({ tone, size, radius, label, outlined, pulsin
 
   return (
     <View aria-hidden={dot || undefined} style={_markStyle}>
-      {dot && pulsing && !reducedMotion ? (
-        <Animated.View
-          style={[styles.pulse, { width: metrics.dot, height: metrics.dot, backgroundColor: tone.solid }, pulse]}
-        />
-      ) : null}
+      {dot && pulsing && !reducedMotion ? <Pulse size={metrics.dot} color={tone.solid} /> : null}
       {dot ? null : (
         <Text numberOfLines={1} style={[styles.count, metrics.font, { color: tone.onSolid }]}>
           {label}

@@ -1,14 +1,18 @@
 import React from "react";
-import { Platform, Text, View } from "react-native";
+import { Animated, PixelRatio, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
-import Svg, { Circle } from "react-native-svg";
 import type IProps from "./IProps";
+import { duration } from "../../../assets/tokens/scale";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
+import useTransition from "../../../libs/core/application/hooks/useTransition";
+import Ring from "../../../libs/infrastructure/shared/Ring";
+import Shine from "../../../libs/infrastructure/shared/Shine";
 import { getProgressColor, normalizeProgressValue } from "./helpers";
-import useStyles, { CIRCLE_SIZE, fillTransition, LINE_SIZE, shine } from "./styles";
+import useStyles, { CIRCLE_SIZE, LINE_SIZE, SHINE } from "./styles";
 
-const RADIUS = 16;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+// Halkanın 36 birimlik çizim alanındaki çapı (çizginin ortasından)
+const DIAMETER = 32;
+const CANVAS = 36;
 
 const Progress: React.FC<IProps> = ({
   value,
@@ -24,9 +28,10 @@ const Progress: React.FC<IProps> = ({
   // hooks
   const styles = useStyles();
   const reducedMotion = useReducedMotion();
+  const normalized = normalizeProgressValue(value);
+  const filled = useTransition(normalized, { duration: duration[240], animated: !reducedMotion, native: false });
 
   // variables
-  const normalized = normalizeProgressValue(value);
   const colors = styles.colors[getProgressColor(value, color, reverse, config?.autoColor)];
   const percent = `${Math.round(normalized)}%`;
   const moving = normalized > 0 && normalized < 100 && !reducedMotion;
@@ -38,28 +43,17 @@ const Progress: React.FC<IProps> = ({
 
   if (type === "circle") {
     const { box, stroke, font } = CIRCLE_SIZE[size];
-    const ring = { cx: 18, cy: 18, r: RADIUS, strokeWidth: stroke, fill: "none" } as const;
+    // Çizgi çift piksel olur; tek olsa yuvarlak uç yarım piksel kayar
+    const ring = {
+      size: (box * (DIAMETER + stroke)) / CANVAS,
+      strokeWidth: PixelRatio.roundToNearestPixel((box * stroke) / CANVAS / 2) * 2,
+      style: styles.ring,
+    };
 
     return (
       <View {...accessibility} {...attributes} style={[styles.circle, { width: box, height: box }, style]}>
-        {/* Çizgi çizim alanından taşar; web dışında taşan kısım kesilmesin diye alan genişletilir */}
-        <Svg
-          viewBox={`${-stroke / 2} ${-stroke / 2} ${36 + stroke} ${36 + stroke}`}
-          width={(box * (36 + stroke)) / 36}
-          height={(box * (36 + stroke)) / 36}
-          style={styles.ring}
-          {...(Platform.OS === "web" ? { "aria-hidden": true } : undefined)}
-        >
-          <Circle {...ring} stroke={colors.track} />
-          {normalized > 0 ? (
-            <Circle
-              {...ring}
-              stroke={colors.fill}
-              strokeLinecap={normalized >= 100 ? "butt" : "round"}
-              strokeDasharray={[(CIRCUMFERENCE * normalized) / 100, CIRCUMFERENCE]}
-            />
-          ) : null}
-        </Svg>
+        <Ring {...ring} color={colors.track} />
+        <Ring {...ring} color={colors.fill} sweep={(normalized * 360) / 100} rounded />
         {isVisibleValue ? (
           <Text allowFontScaling={false} style={[styles.text, { color: colors.text, fontSize: font }]}>
             {percent}
@@ -82,13 +76,17 @@ const Progress: React.FC<IProps> = ({
       <Animated.View
         style={[
           styles.fill,
-          { width: `${normalized}%`, backgroundColor: colors.fill },
-          reducedMotion ? undefined : fillTransition,
+          {
+            width: filled.interpolate({ inputRange: [0, 100], outputRange: ["0%", "100%"] }),
+            backgroundColor: colors.fill,
+          },
         ]}
       >
-        <View style={styles.clip}>{moving ? <Animated.View style={[styles.shine, shine]} /> : null}</View>
+        <View style={styles.clip}>{moving ? <Shine {...SHINE} style={styles.shine} /> : null}</View>
         {isVisibleValue ? (
-          <View style={[styles.label, normalized <= 0 ? styles.labelIdle : undefined, { backgroundColor: colors.fill }]}>
+          <View
+            style={[styles.label, normalized <= 0 ? styles.labelIdle : undefined, { backgroundColor: colors.fill }]}
+          >
             <Text allowFontScaling={false} numberOfLines={1} style={[styles.text, { color: colors.onFill }]}>
               {percent}
             </Text>

@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Animated as NativeAnimated, ScrollView, Text, View } from "react-native";
+import { Animated, ScrollView, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import Animated from "react-native-reanimated";
 import type IProps from "./IProps";
 import { radius, space } from "../../../assets/tokens/primitives";
 import { iconSize } from "../../../assets/tokens/scale";
@@ -19,19 +18,8 @@ import Tabs from "../../data-display/tabs";
 import { clampIndex } from "../../data-display/tabs/helpers";
 import Button from "../../form/button/Button";
 import { Icon } from "../../icons";
-import useStyles, { DRAWER_WIDTH, motion } from "./styles";
-
-// Panel kapalıyken kendi boyu kadar dışarıdadır
-const OUTSIDE = {
-  left: { transform: [{ translateX: "-100%" }] },
-  right: { transform: [{ translateX: "100%" }] },
-  bottom: { transform: [{ translateY: "100%" }] },
-} as const;
-const INSIDE = {
-  left: { transform: [{ translateX: "0%" }] },
-  right: { transform: [{ translateX: "0%" }] },
-  bottom: { transform: [{ translateY: "0%" }] },
-} as const;
+import Slide from "./Slide";
+import useStyles, { DRAWER_WIDTH } from "./styles";
 
 const NO_RULES: never[] = [];
 
@@ -182,18 +170,20 @@ const Drawer = <T extends object>({
                 : [styles[placement], { width: DRAWER_WIDTH[size] }]
             }
           >
-            <NativeAnimated.View
+            <Animated.View
               {...(bottom ? undefined : swipe.handlers)}
               pointerEvents="box-none"
-              style={[bottom ? styles.slide : styles.fill, bottom && size === "full" ? styles.fill : undefined, swipe.style]}
+              style={[
+                bottom ? styles.slide : styles.fill,
+                bottom && size === "full" ? styles.fill : undefined,
+                swipe.style,
+              ]}
             >
-              <Animated.View
-                style={[
-                  bottom ? styles.slide : styles.fill,
-                  bottom && size === "full" ? styles.fill : undefined,
-                  (entered ? INSIDE : OUTSIDE)[placement],
-                  animated ? motion : undefined,
-                ]}
+              <Slide
+                placement={placement}
+                entered={entered}
+                animated={animated}
+                style={[bottom ? styles.slide : styles.fill, bottom && size === "full" ? styles.fill : undefined]}
               >
                 <View
                   role="dialog"
@@ -216,8 +206,8 @@ const Drawer = <T extends object>({
                     </ScrollView>
                   )}
                 </View>
-              </Animated.View>
-            </NativeAnimated.View>
+              </Slide>
+            </Animated.View>
           </View>
         );
       }}

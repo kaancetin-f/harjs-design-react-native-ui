@@ -2,6 +2,7 @@ import { Button, HarProvider, LoadingProvider, NotificationProvider, Tabs, Typog
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import Basics from "./sections/Basics";
 import Data from "./sections/Data";
 import Display from "./sections/Display";
@@ -27,10 +28,19 @@ const TABS = [
 ];
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <Root />
+    </SafeAreaProvider>
+  );
+}
+
+function Root() {
   const [dark, setDark] = useState(false);
+  const insets = useSafeAreaInsets();
 
   return (
-    <HarProvider theme={dark ? "dark" : "light"}>
+    <HarProvider theme={dark ? "dark" : "light"} insets={insets}>
       <LoadingProvider locale="en">
         <NotificationProvider locale="en">
           <Showcase dark={dark} onToggle={() => setDark((value) => !value)} />

@@ -15,7 +15,7 @@ const Example = ({ onAnswer }: { onAnswer?: (value: boolean) => void }) => {
   return (
     <>
       <Button onPress={() => setOpen(true)}>Aç</Button>
-      <Button onPress={() => notification.success("Kaydedildi", { duration: 600 })}>Bildir</Button>
+      <Button onPress={() => notification.success("Kaydedildi", { duration: 1200 })}>Bildir</Button>
       <Button onPress={() => notification.success("Kalıcı", { duration: 0 })}>Tut</Button>
       <Modal open={{ get: open, set: setOpen }}>
         <Text>Pencere</Text>
@@ -42,7 +42,7 @@ test("bildirim süresi dolunca ya da kapatılınca kalkar", async () => {
   await show();
   await fireEvent.press(screen.getByRole("button", { name: "Bildir" }));
   expect(screen.getByText("Kaydedildi")).toBeTruthy();
-  await settle(750);
+  await settle(1400);
   expect(screen.queryByText("Kaydedildi")).toBeNull();
 
   await fireEvent.press(screen.getByRole("button", { name: "Tut" }));

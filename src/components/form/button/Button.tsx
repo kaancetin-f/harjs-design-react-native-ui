@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Animated, Pressable, Text, View } from "react-native";
 import type { GestureResponderEvent, StyleProp, TextStyle, ViewStyle } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
 import type IProps from "./IProps";
 import { radius, space } from "../../../assets/tokens/primitives";
-import { TOUCH_TARGET } from "../../../assets/tokens/scale";
+import { duration, TOUCH_TARGET } from "../../../assets/tokens/scale";
 import { GraphicContext } from "../../../libs/core/application/contexts/Graphic";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
+import useTransition from "../../../libs/core/application/hooks/useTransition";
 import SpinnerTrack from "../../feedback/spinner/Track";
 import { resolveColors, touchSlop } from "./helpers";
 import useStyles, { BUTTON_SIZE, labelTracking } from "./styles";
@@ -48,6 +49,13 @@ const Button: React.FC<IProps> = ({
   const content = React.Children.toArray(children);
   const slop = touchSlop(metrics.height, TOUCH_TARGET);
 
+  // hooks
+  // Caner: renk değişimi anlık, basılıyken 160ms içinde 0.97'ye küçülür
+  const scale = useTransition(active && !reducedMotion ? 0.97 : 1, {
+    duration: duration[160],
+    animated: !reducedMotion,
+  });
+
   // refs
   const _buttonStyle: StyleProp<ViewStyle>[] = [
     styles.root,
@@ -71,7 +79,6 @@ const Button: React.FC<IProps> = ({
     position.inset.forEach((side) => _buttonStyle.push({ [side]: space[8] }));
   }
   if (disabled) _buttonStyle.push(styles.disabled);
-  if (!reducedMotion) _buttonStyle.push(styles.motion as ViewStyle, active ? styles.pressed : styles.resting);
   _buttonStyle.push(style);
 
   const _labelStyle: StyleProp<TextStyle>[] = [
@@ -130,7 +137,7 @@ const Button: React.FC<IProps> = ({
       disabled={blocked}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      style={_buttonStyle}
+      style={[{ transform: [{ scale }] }, _buttonStyle]}
     >
       <GraphicContext.Provider value={{ color: colors.icon, size: metrics.icon }}>
         {iconAtEnd ? null : graphic}

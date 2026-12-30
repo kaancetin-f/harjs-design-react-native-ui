@@ -44,8 +44,8 @@ export default function Form() {
           <Radio value="custom" label="Custom" disabled />
         </Radio.Group>
         <Radio.Group defaultValue="card" columns={2}>
-          <Radio.Card value="card" title="Card" description="Visa, Troy" icon={<Icon icon="CreditCard" />} />
-          <Radio.Card value="transfer" title="Transfer" description="1 to 2 days" icon={<Icon icon="Document" />} />
+          <Radio.Card value="card" title="Card" description="Visa, Troy" icon={<Icon icon="User" />} />
+          <Radio.Card value="transfer" title="Transfer" description="1 to 2 days" icon={<Icon icon="Clock" />} />
         </Radio.Group>
       </Section>
 
@@ -70,8 +70,8 @@ export default function Form() {
         <SegmentedControl
           defaultValue="list"
           options={[
-            { value: "list", icon: <Icon icon="ListBullets" />, label: "List" },
-            { value: "grid", icon: <Icon icon="SquaresFour" />, label: "Grid" },
+            { value: "list", icon: <Icon icon="File" />, label: "List" },
+            { value: "grid", icon: <Icon icon="FileImage" />, label: "Grid" },
           ]}
         />
       </Section>

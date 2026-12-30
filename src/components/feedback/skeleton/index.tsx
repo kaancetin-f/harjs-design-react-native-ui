@@ -1,9 +1,10 @@
 import React from "react";
 import { View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
 import type IProps from "./IProps";
-import useStyles, { shine } from "./styles";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
+import Shine from "../../../libs/infrastructure/shared/Shine";
+import useStyles, { SHINE } from "./styles";
 
 const Skeleton: React.FC<IProps> = ({ shape = "line", width, height, style, ...attributes }) => {
   // hooks
@@ -20,7 +21,7 @@ const Skeleton: React.FC<IProps> = ({ shape = "line", width, height, style, ...a
 
   return (
     <View aria-hidden {...attributes} style={_skeletonStyle}>
-      {reducedMotion ? null : <Animated.View style={[styles.shine, shine]} />}
+      {reducedMotion ? null : <Shine {...SHINE} style={styles.shine} />}
     </View>
   );
 };

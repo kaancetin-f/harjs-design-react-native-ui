@@ -1,10 +1,11 @@
 import React from "react";
-import { View } from "react-native";
-import type { ViewStyle } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
+import { Animated, View } from "react-native";
 import type { AccordionIndicator } from "./IProps";
+import { duration, ease } from "../../../assets/tokens/scale";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
+import useTransition from "../../../libs/core/application/hooks/useTransition";
 import { Icon } from "../../icons";
-import useStyles, { ICON, motion, reveal } from "./styles";
+import useStyles, { ICON } from "./styles";
 
 type IndicatorProps = { type: AccordionIndicator; open: boolean; color: string };
 
@@ -12,23 +13,26 @@ const Indicator: React.FC<IndicatorProps> = ({ type, open, color }) => {
   // hooks
   const styles = useStyles();
   const reducedMotion = useReducedMotion();
+  const progress = useTransition(open ? 1 : 0, {
+    duration: duration[220],
+    curve: ease.standard,
+    animated: !reducedMotion,
+    // Yükseklik geçişini yerel sürücü taşımaz
+    native: type !== "chevron-close",
+  });
 
-  // variables
-  const transition = (reducedMotion ? undefined : motion) as ViewStyle | undefined;
+  // methods
+  const rotation = (from: string, to: string) => ({
+    transform: [{ rotate: progress.interpolate({ inputRange: [0, 1], outputRange: [from, to] }) }],
+  });
 
   if (type === "plus-minus") {
     // Dikey çizgi yatayın üstüne döner, artı eksiye dönüşür
     return (
-      <Animated.View aria-hidden style={styles.indicator}>
-        <Animated.View style={[styles.bar, { backgroundColor: color }]} />
-        <Animated.View
-          style={[
-            styles.bar,
-            { backgroundColor: color, transform: [{ rotate: open ? "180deg" : "90deg" }] },
-            transition,
-          ]}
-        />
-      </Animated.View>
+      <View aria-hidden style={styles.indicator}>
+        <View style={[styles.bar, { backgroundColor: color }]} />
+        <Animated.View style={[styles.bar, { backgroundColor: color }, rotation("90deg", "180deg")]} />
+      </View>
     );
   }
 
@@ -37,7 +41,7 @@ const Indicator: React.FC<IndicatorProps> = ({ type, open, color }) => {
     return (
       <View aria-hidden style={styles.indicator}>
         <Animated.View
-          style={[styles.clip, { height: open ? ICON : ICON / 2 }, reducedMotion ? undefined : (reveal as ViewStyle)]}
+          style={[styles.clip, { height: progress.interpolate({ inputRange: [0, 1], outputRange: [ICON / 2, ICON] }) }]}
         >
           <View style={styles.indicator}>
             <Icon icon="X" size={ICON} color={color} />
@@ -47,15 +51,9 @@ const Indicator: React.FC<IndicatorProps> = ({ type, open, color }) => {
     );
   }
 
-  // variables
   // Chevron açılınca aşağı bakar, artı 45 derece dönüp çarpı olur
-  const angle = type === "plus" ? "45deg" : "90deg";
-
   return (
-    <Animated.View
-      aria-hidden
-      style={[styles.indicator, { transform: [{ rotate: open ? angle : "0deg" }] }, transition]}
-    >
+    <Animated.View aria-hidden style={[styles.indicator, rotation("0deg", type === "plus" ? "45deg" : "90deg")]}>
       <Icon icon={type === "plus" ? "Add" : "CaretRight"} size={ICON} color={color} />
     </Animated.View>
   );

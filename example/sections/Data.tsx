@@ -55,7 +55,7 @@ const isLocked = (file: File) => Boolean(file.locked);
 const load = () => new Promise<File[]>((resolve) => setTimeout(() => resolve([{ id: "r1", name: "loaded.ts" }]), 600));
 const renderFile = (file: File, info: { group: boolean }) => (
   <>
-    <Icon icon={info.group ? "Folder" : "File"} />
+    <Icon icon={info.group ? "FileTypeZip" : "File"} />
     {file.name}
   </>
 );

@@ -1,8 +1,6 @@
-import { cubicBezier } from "react-native-reanimated";
-import type { CSSAnimationProperties, CSSTransitionProperties } from "react-native-reanimated";
 import { shadow } from "../../../assets/tokens/effects";
 import { radius, space, stroke } from "../../../assets/tokens/primitives";
-import { duration, ease, iconSize, size } from "../../../assets/tokens/scale";
+import { iconSize, size } from "../../../assets/tokens/scale";
 import createStyles, { textStyles, viewStyles } from "../../../libs/infrastructure/shared/createStyles";
 import { type } from "../../../libs/infrastructure/shared/TYPE";
 
@@ -10,33 +8,7 @@ export const WIDTH = size[360];
 /** Yığında her bildirim bir öncekinin bu kadar ilerisindedir. */
 export const STEP = space[10];
 
-const enterFrom = (offset: number): CSSAnimationProperties => ({
-  animationName: {
-    from: { opacity: 0, transform: [{ translateY: offset }] },
-    to: { opacity: 1, transform: [{ translateY: 0 }] },
-  },
-  animationDuration: duration[280],
-  animationTimingFunction: cubicBezier(...ease.emphasized),
-  animationFillMode: "both",
-});
-
-export const enter = { top: enterFrom(-space[16]), bottom: enterFrom(space[20]) };
-
-export const restack: CSSTransitionProperties = {
-  transitionProperty: "transform",
-  transitionDuration: duration[220],
-  transitionTimingFunction: cubicBezier(...ease.emphasized),
-};
-
-/** Zaman çizgisi; `elapsed` kadar ilerlemiş başlar. */
-export const timeline = (total: number, elapsed: number, paused: boolean): CSSAnimationProperties => ({
-  animationName: { from: { width: "100%" }, to: { width: "0%" } },
-  animationDuration: total,
-  animationDelay: -elapsed,
-  animationTimingFunction: "linear",
-  animationFillMode: "both",
-  animationPlayState: paused ? "paused" : "running",
-});
+export const ENTER_FROM = { top: { opacity: 0, y: -space[16] }, bottom: { opacity: 0, y: space[20] } };
 
 const useStyles = createStyles((theme) => {
   const { color } = theme;
@@ -77,7 +49,7 @@ const useStyles = createStyles((theme) => {
         height: stroke[3],
         backgroundColor: color.backgroundNeutralWeaker,
       },
-      fill: { height: "100%", backgroundColor: color.borderSubtle },
+      fill: { height: "100%", transformOrigin: "left", backgroundColor: color.borderSubtle },
     }),
     ...textStyles({
       title: { ...type(theme, "body-md-strong"), color: color.textPrimary },

@@ -1,17 +1,16 @@
 import React from "react";
 import { ScrollView, Text, View } from "react-native";
-import type { ViewStyle } from "react-native";
-import Animated from "react-native-reanimated";
 import type IProps from "./IProps";
 import { space } from "../../../assets/tokens/primitives";
 import { iconSize } from "../../../assets/tokens/scale";
 import useLocale from "../../../libs/core/application/hooks/useLocale";
 import PopupConfirmEN from "../../../libs/core/application/locales/popup-confirm/en";
 import PopupConfirmTR from "../../../libs/core/application/locales/popup-confirm/tr";
+import Motion from "../../../libs/infrastructure/shared/Motion";
 import Overlay from "../../../libs/infrastructure/shared/overlay";
 import Button from "../../form/button/Button";
 import { Icon } from "../../icons";
-import { motion } from "../modal/styles";
+import { MOTION } from "../modal/styles";
 import { normalizeStatus } from "../notification/helpers";
 import { getPopupConfirmConfig } from "./helpers";
 import useStyles, { PHONE_WIDTH } from "./styles";
@@ -50,15 +49,14 @@ const PopupConfirm: React.FC<IProps> = ({ title, message, status, isOpen, button
               },
             ]}
           >
-            <Animated.View
+            <Motion
+              visible={entered}
+              animated={animated}
+              {...MOTION}
               role="alertdialog"
               accessibilityViewIsModal
               accessibilityLabel={title}
-              style={[
-                styles.panel,
-                entered ? styles.entered : styles.exited,
-                animated ? (motion as ViewStyle) : undefined,
-              ]}
+              style={styles.panel}
             >
               <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={styles.body}>
                 <View aria-hidden style={styles.mark}>
@@ -98,7 +96,7 @@ const PopupConfirm: React.FC<IProps> = ({ title, message, status, isOpen, button
                   {buttons?.okay?.children ?? t("PopupConfirm.Okay")}
                 </Button>
               </View>
-            </Animated.View>
+            </Motion>
           </View>
         );
       }}

@@ -1,7 +1,5 @@
-import { cubicBezier } from "react-native-reanimated";
-import type { CSSAnimationProperties, CSSTransitionProperties } from "react-native-reanimated";
 import { radius, space, stroke } from "../../../assets/tokens/primitives";
-import { controlSize, duration, ease, iconSize } from "../../../assets/tokens/scale";
+import { controlSize, iconSize } from "../../../assets/tokens/scale";
 import createStyles, { textStyles, viewStyles } from "../../../libs/infrastructure/shared/createStyles";
 import { type } from "../../../libs/infrastructure/shared/TYPE";
 
@@ -15,21 +13,8 @@ export const TREE_SIZE = {
 
 export const CHECK_SIZE = { xs: "xs", sm: "xs", md: "sm", lg: "md" } as const;
 
-export const turnTransition: CSSTransitionProperties = {
-  transitionProperty: ["transform"],
-  transitionDuration: duration[220],
-  transitionTimingFunction: cubicBezier(...ease.standard),
-};
-
 /** Açılan grubun satırları yerine süzülür. */
-export const enterAnimation: CSSAnimationProperties = {
-  animationName: {
-    from: { opacity: 0, transform: [{ translateY: -space[4] }] },
-    to: { opacity: 1, transform: [{ translateY: 0 }] },
-  },
-  animationDuration: duration[220],
-  animationTimingFunction: cubicBezier(...ease.standard),
-};
+export const ENTER_FROM = { opacity: 0, y: -space[4] };
 
 const useStyles = createStyles((theme) => ({
   ...viewStyles({

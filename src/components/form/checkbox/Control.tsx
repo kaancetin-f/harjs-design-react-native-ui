@@ -1,16 +1,16 @@
 import React from "react";
-import { View } from "react-native";
+import { Animated, Image, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import Animated, { cubicBezier, useReducedMotion } from "react-native-reanimated";
-import type { CSSTransitionProperties } from "react-native-reanimated";
-import Svg, { Path } from "react-native-svg";
+import { MARK_IMAGES } from "../../../assets/images";
 import { radius } from "../../../assets/tokens/primitives";
-import { duration, ease } from "../../../assets/tokens/scale";
+import { duration } from "../../../assets/tokens/scale";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
 import useTheme from "../../../libs/core/application/hooks/useTheme";
+import useTransition from "../../../libs/core/application/hooks/useTransition";
+import { toImageSource } from "../../../libs/infrastructure/shared/IMAGE";
 import { useTones } from "../../../libs/infrastructure/shared/TONES";
 import type { BorderRadiuses, Color, Variants } from "../../../libs/infrastructure/types";
 import { choiceColors } from "./helpers";
-import { CHECK_PATH, MINUS_PATH } from "./paths";
 import type { CheckboxSize } from "./Props";
 import useStyles, { CHOICE_SIZE } from "./styles";
 
@@ -29,25 +29,6 @@ interface IControlProps {
   markColor?: string;
   style?: StyleProp<ViewStyle>;
 }
-
-const EASING = cubicBezier(...ease.emphasized);
-
-const pressTransition: CSSTransitionProperties = {
-  transitionProperty: ["transform"],
-  transitionDuration: duration[160],
-  transitionTimingFunction: EASING,
-};
-const drawTransition: CSSTransitionProperties = {
-  transitionProperty: ["width"],
-  transitionDuration: duration[260],
-  transitionDelay: duration[40],
-  transitionTimingFunction: EASING,
-};
-const dotTransition: CSSTransitionProperties = {
-  transitionProperty: ["transform"],
-  transitionDuration: duration[180],
-  transitionTimingFunction: EASING,
-};
 
 /** Checkbox ve Radio'nun çizilen kutusu. Dokunma ve erişilebilirlik saran bileşendedir. */
 const Control: React.FC<IControlProps> = ({
@@ -88,6 +69,20 @@ const Control: React.FC<IControlProps> = ({
         mark: "transparent",
       };
 
+  // hooks
+  const scale = useTransition(pressed && !disabled && !reducedMotion ? 0.9 : 1, {
+    duration: duration[160],
+    animated: !reducedMotion,
+  });
+  // İşaret soldan sağa açılır; kapanırken renk hemen kaybolduğu için geçiş uygulanmaz
+  const drawn = useTransition(type === "checkbox" && selected ? metrics.mark : 0, {
+    duration: duration[260],
+    delay: duration[40],
+    animated: checked && !disabled && !reducedMotion,
+    native: false,
+  });
+  const dot = useTransition(checked ? 1 : 0, { duration: duration[180], animated: !reducedMotion });
+
   // refs
   const _boxStyle: StyleProp<ViewStyle>[] = [
     styles.box,
@@ -97,7 +92,6 @@ const Control: React.FC<IControlProps> = ({
       borderRadius: type === "radio" ? radius.full : radius[corner],
       backgroundColor: colors.background,
       borderColor: colors.border,
-      transform: [{ scale: pressed && !disabled && !reducedMotion ? 0.9 : 1 }],
     },
   ];
   if (variant === "dashed") _boxStyle.push(styles.dashed);
@@ -105,28 +99,21 @@ const Control: React.FC<IControlProps> = ({
   _boxStyle.push(style);
 
   return (
-    <Animated.View style={[_boxStyle, reducedMotion ? undefined : pressTransition]}>
+    <Animated.View style={[{ transform: [{ scale }] }, _boxStyle]}>
       {type === "radio" ? (
         <Animated.View
-          style={[
-            styles.dot,
-            { backgroundColor: markColor ?? colors.mark, transform: [{ scale: checked ? 1 : 0 }] },
-            reducedMotion ? undefined : dotTransition,
-          ]}
+          style={[styles.dot, { backgroundColor: markColor ?? colors.mark, transform: [{ scale: dot }] }]}
         />
       ) : (
-        // İşaret soldan sağa açılır; kapanırken renk hemen kaybolduğu için geçiş görünmez
         <View style={{ height: metrics.mark, width: metrics.mark }}>
-          <Animated.View
-            style={[
-              styles.mark,
-              { height: metrics.mark, width: selected ? metrics.mark : 0 },
-              checked && !disabled && !reducedMotion ? drawTransition : undefined,
-            ]}
-          >
-            <Svg viewBox="0 0 256 256" width={metrics.mark} height={metrics.mark}>
-              <Path d={partial ? MINUS_PATH : CHECK_PATH} fill={markColor ?? colors.mark} />
-            </Svg>
+          <Animated.View style={[styles.mark, { height: metrics.mark, width: drawn }]}>
+            <Image
+              aria-hidden
+              fadeDuration={0}
+              source={toImageSource(partial ? MARK_IMAGES.minus : MARK_IMAGES.check)}
+              tintColor={markColor ?? colors.mark}
+              style={{ width: metrics.mark, height: metrics.mark }}
+            />
           </Animated.View>
         </View>
       )}
