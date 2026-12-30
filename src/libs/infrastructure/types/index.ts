@@ -188,3 +188,94 @@ export interface ValidationProps<T> {
 
 /** Error messages by field name. */
 export type Errors<TData> = Partial<{ [key in keyof TData]: string }>;
+
+// Upload
+/** A file returned by the picker of the app. */
+export type UploadFile = {
+  /** Address on the device, such as `file:///...`. */
+  uri: string;
+  name: string;
+  /** MIME type. Taken from the extension when the picker does not give it. */
+  type?: string;
+  /** Bytes. */
+  size?: number;
+};
+
+/** Lifecycle state for an individual file in the Upload component. */
+export type UploadFileStatus = "ready" | "uploading" | "success" | "error";
+
+/** Progress snapshot for a single file keyed by file name. */
+export type UploadProgressItem = {
+  /** Completion percentage in the range `0–100`. */
+  percent: number;
+  /** Current upload lifecycle status. Defaults to `"uploading"` when omitted. */
+  status?: UploadFileStatus;
+};
+
+/**
+ * Controlled progress map keyed by `UploadFile.name`.
+ * Drive this from the parent after `onChange`, or let `onRequest` manage it.
+ */
+export type UploadProgress = Record<string, UploadProgressItem>;
+
+/**
+ * Contract for a consumer-provided upload handler.
+ * Call `onProgress` / `onSuccess` / `onError` to keep the UI in sync.
+ */
+export type UploadRequestOption = {
+  file: UploadFile;
+  onProgress: (percent: number) => void;
+  onSuccess: () => void;
+  onError: (error?: Error) => void;
+};
+
+// Media Registry Types
+export type MimeTypes =
+  | "image/jpeg"
+  | "image/png"
+  | "image/gif"
+  | "image/webp"
+  | "image/svg+xml"
+  | "image/bmp"
+  | "image/tiff"
+  | "application/pdf"
+  | "application/msword"
+  | "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  | "application/vnd.ms-excel"
+  | "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  | "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+  | "application/zip"
+  | "application/x-rar-compressed"
+  | "application/x-7z-compressed"
+  | "application/gzip"
+  | "application/json"
+  | "application/xml"
+  | "text/plain"
+  | "text/csv"
+  | "text/html"
+  | "video/mp4"
+  | "video/quicktime"
+  | "video/x-msvideo"
+  | "video/x-matroska"
+  | "video/webm"
+  | "video/x-flv"
+  | "audio/mpeg"
+  | "audio/wav"
+  | "audio/ogg"
+  | "audio/aac"
+  | "audio/flac"
+  | "application/octet-stream";
+
+export type FileCategory =
+  | "image"
+  | "document"
+  | "spreadsheet"
+  | "presentation"
+  | "archive"
+  | "text"
+  | "video"
+  | "audio"
+  | "json"
+  | "xml"
+  | "binary"
+  | "other";
