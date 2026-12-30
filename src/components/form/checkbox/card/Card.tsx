@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import { palette, radius, space } from "../../../../assets/tokens/primitives";
@@ -7,6 +7,7 @@ import useTheme from "../../../../libs/core/application/hooks/useTheme";
 import COLOR from "../../../../libs/infrastructure/shared/COLOR";
 import ValidationText from "../../../../libs/infrastructure/shared/ValidationText";
 import type { Color, Variants } from "../../../../libs/infrastructure/types";
+import { ColumnsContext } from "../group/Layout";
 import Control from "../Control";
 import { cardColors } from "./helpers";
 import type IProps from "./IProps";
@@ -44,6 +45,7 @@ const Card: React.FC<CardProps> = ({
   // hooks
   const theme = useTheme();
   const styles = useStyles();
+  const inColumns = useContext(ColumnsContext);
 
   // variables
   const failed = invalid || Boolean(validation?.text);
@@ -63,7 +65,7 @@ const Card: React.FC<CardProps> = ({
     { backgroundColor: colors.background, borderColor: colors.border, borderRadius: radius[border.radius] },
   ];
   if (cardVariant === "dashed") _cardStyle.push(styles.dashed);
-  if (icon) _cardStyle.push(styles.withIcon);
+  if (icon) _cardStyle.push(styles.withIcon, inColumns ? undefined : styles.standalone);
 
   const _contentStyle: StyleProp<ViewStyle>[] = [styles.content];
   if (orientation === "horizontal") _contentStyle.push(styles.horizontal);

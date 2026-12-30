@@ -35,3 +35,19 @@ test("Button.Split ana düğmesi menüyü açmaz", async () => {
   await settle();
   expect(screen.getByRole("menuitem", { name: "Taslak" })).toBeTruthy();
 });
+
+test("menü düğmelerinin varsayılan adı vardır", async () => {
+  await render(
+    <>
+      <Button.Action>
+        <Button>Düzenle</Button>
+      </Button.Action>
+      <Button.Split config={{ locale: "en" }}>
+        Save
+        <Button>Draft</Button>
+      </Button.Split>
+    </>,
+  );
+  expect(screen.getByRole("button", { name: "Diğer işlemler" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "More actions" })).toBeTruthy();
+});

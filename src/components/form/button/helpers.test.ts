@@ -46,3 +46,8 @@ test("touchSlop küçük butonları 44'e tamamlar", () => {
   assert.equal(touchSlop(44, 44), 0);
   assert.equal(touchSlop(60, 44), 0);
 });
+
+test("beyaz dolu butonun metni zeminden ayrışır", () => {
+  assert.equal(resolveColors("filled", "white", { ...role, onSolid: "dark" }, tones, false).text, "dark");
+  assert.equal(resolveColors("filled", "blue", role, tones, false).text, tones.onSolid);
+});

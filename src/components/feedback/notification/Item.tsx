@@ -28,9 +28,11 @@ type ItemProps = {
   paused: boolean;
   closeLabel: string;
   onClose: (id: string) => void;
+  /** Yığının yüksekliği öndeki bildirimden gelir. */
+  onHeight: (id: string, height: number) => void;
 };
 
-const Item: React.FC<ItemProps> = ({ item, edge, layer, paused, closeLabel, onClose }) => {
+const Item: React.FC<ItemProps> = ({ item, edge, layer, paused, closeLabel, onClose, onHeight }) => {
   // states
   // Katman başka bir pencereye taşınınca öğe yeniden kurulur; giriş hareketi yalnız yeni bildirimde oynar
   const [entering] = useState(() => Date.now() - item.createdAt < duration[280]);
@@ -55,7 +57,10 @@ const Item: React.FC<ItemProps> = ({ item, edge, layer, paused, closeLabel, onCl
   ];
 
   return (
-    <Animated.View style={_itemStyle}>
+    <Animated.View
+      onLayout={({ nativeEvent }) => onHeight(item.id, nativeEvent.layout.height)}
+      style={_itemStyle}
+    >
       <NativeAnimated.View {...swipe.handlers} style={swipe.style}>
         <Animated.View
           accessibilityRole={urgent ? "alert" : undefined}

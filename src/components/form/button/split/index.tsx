@@ -4,7 +4,10 @@ import { StyleSheet, View } from "react-native";
 import type { ViewStyle } from "react-native";
 import { stroke } from "../../../../assets/tokens/primitives";
 import { iconSize } from "../../../../assets/tokens/scale";
+import useLocale from "../../../../libs/core/application/hooks/useLocale";
 import useTheme from "../../../../libs/core/application/hooks/useTheme";
+import ButtonEN from "../../../../libs/core/application/locales/button/en";
+import ButtonTR from "../../../../libs/core/application/locales/button/tr";
 import COLOR from "../../../../libs/infrastructure/shared/COLOR";
 import { Icon } from "../../../icons";
 import Button from "../Button";
@@ -39,19 +42,21 @@ const ButtonSplit: React.FC<IProps> = ({
 
   // hooks
   const theme = useTheme();
+  const t = useLocale(config?.locale, ButtonTR, ButtonEN);
 
   // variables
   const label: ReactNode[] = [];
   const items: ReactElement<IButtonProps>[] = [];
   React.Children.toArray(children).forEach((child) => {
-    const isButton =
-      React.isValidElement(child) && (child.type as { displayName?: string }).displayName === "Button";
+    const isButton = React.isValidElement(child) && (child.type as { displayName?: string }).displayName === "Button";
     if (isButton) items.push(child as ReactElement<IButtonProps>);
     else label.push(child);
   });
   // Dolu zeminde iki parça arasında ince ayraç kalır
   const divider =
-    variant === "filled" ? { borderLeftColor: COLOR.Alpha(theme.color.textOnDark, 30) } : undefined;
+    variant === "filled"
+      ? { borderLeftColor: color === "white" ? theme.color.borderDefault : COLOR.Alpha(theme.color.textOnDark, 30) }
+      : undefined;
 
   return (
     <Menu
@@ -84,7 +89,7 @@ const ButtonSplit: React.FC<IProps> = ({
           border={border}
           disabled={disabled || loading}
           shape="square"
-          accessibilityLabel={config?.menuLabel}
+          accessibilityLabel={config?.menuLabel ?? t("Button.Menu")}
           accessibilityState={{ expanded: open }}
           icon={{ element: <Icon icon="ChevronDown" size={iconSize.md} /> }}
           onPress={() => setOpen((current) => !current)}

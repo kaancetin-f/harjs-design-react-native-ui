@@ -50,3 +50,13 @@ test("onRequest yalnız geçerli dosyalarda çalışır ve ilerlemeyi gösterir"
   await act(async () => requests[0].onError());
   expect(screen.getByText("Yüklenemedi · %40")).toBeTruthy();
 });
+
+test("seçici hata verirse mesaj görünür, yeniden denenebilir", async () => {
+  const onPick = jest.fn().mockRejectedValueOnce(new Error("izin yok")).mockResolvedValueOnce(photo);
+  await render(<Example onPick={onPick} />);
+  await fireEvent.press(screen.getByRole("button", { name: "Dosya ekle" }));
+  expect(screen.getByText("Dosya seçilemedi. Lütfen tekrar deneyin.")).toBeTruthy();
+  await fireEvent.press(screen.getByRole("button", { name: "Dosya ekle" }));
+  expect(screen.queryByText("Dosya seçilemedi. Lütfen tekrar deneyin.")).toBeNull();
+  expect(screen.getByText("a.png")).toBeTruthy();
+});

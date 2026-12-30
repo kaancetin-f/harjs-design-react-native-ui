@@ -55,10 +55,8 @@ const Select: React.FC<Props> = ({
   // Union içeride tek biçime, seçili seçeneklerin dizisine indirilir
   const toList = (selection: Option | Option[] | undefined) =>
     selection === undefined ? undefined : Array.isArray(selection) ? selection : [selection];
-  // Tekli seçimde value={undefined} "seçim yok" demektir; onChange verildiyse bileşen controlled sayılır
-  const isControlled = value !== undefined || (onChange !== undefined && defaultValue === undefined);
   const [selected, setSelected] = useControlled<Option[]>(
-    isControlled ? (toList(value) ?? []) : undefined,
+    toList(value),
     toList(defaultValue) ?? [],
     (next) => {
       if (multiple) (onChange as ((next: Option[]) => void) | undefined)?.(next);
@@ -159,6 +157,7 @@ const Select: React.FC<Props> = ({
                 color={status?.selected?.color ?? "gray"}
                 size={status?.selected?.size ?? (size === "xs" ? "xs" : size === "sm" ? "sm" : "md")}
                 text={option.text}
+                config={{ locale: config?.locale }}
                 onDelete={disabled || readOnly ? undefined : () => setSelected(toggleOption(selected, option))}
               />
             ))}
@@ -172,7 +171,7 @@ const Select: React.FC<Props> = ({
 
       <Drawer
         placement="bottom"
-        title={label ?? placeholder}
+        title={label ?? placeholder ?? attributes.accessibilityLabel}
         open={{ get: open, set: () => close() }}
         config={{ freeContent: true, locale: config?.locale }}
       >

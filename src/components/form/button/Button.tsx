@@ -116,11 +116,14 @@ const Button: React.FC<IProps> = ({
           child
         ),
       );
+  // Yalnız ikon görünürken yazılan metin ekran okuyucuya ad olur
+  const hiddenText = shape ? content.filter((child) => typeof child === "string" || typeof child === "number") : [];
   const iconAtEnd = !loading && icon?.position === "end";
 
   return (
     <AnimatedPressable
       accessibilityRole="button"
+      accessibilityLabel={hiddenText.length > 0 ? hiddenText.join("") : undefined}
       hitSlop={slop}
       {...attributes}
       accessibilityState={{ ...attributes.accessibilityState, disabled: blocked, busy: Boolean(loading) }}

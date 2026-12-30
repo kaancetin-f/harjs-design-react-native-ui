@@ -8,6 +8,7 @@ interface IUploadLocale {
 
   "Upload.Error.Type": string;
   "Upload.Error.Size": string;
+  "Upload.Error.Pick": string;
 
   "Upload.Files": string;
   "Upload.NoPreview": string;

@@ -23,8 +23,10 @@ import {
   getMinTime,
   getShortcut,
   isDayBefore,
+  isShortcutDisabled,
   parseValue,
   SHORTCUTS,
+  snapTime,
   toDisplay,
   toTime,
   toValue,
@@ -133,12 +135,15 @@ const DatePicker: React.FC<Props> = ({
     if (!multiple && mode === "date") save(next);
   };
 
+  const selectNow = () =>
+    selectTime(snapTime(toTime(new Date()), config?.step?.minutes, getMinTime(current, lowerBound, mode)));
+
   const selectTime = (time: ClockTime) => change({ day: current.day, time });
 
   const applyShortcut = (shortcut: Shortcut) => {
     const now = new Date();
     const { start, end } = getShortcut(shortcut, now);
-    const time = mode === "datetime" ? toTime(now) : null;
+    const time = mode === "datetime" ? snapTime(toTime(now), config?.step?.minutes) : null;
     const from = clampToMin({ day: start, time }, minimum, mode);
     const next = { start: from, end: multiple ? clampToMin({ day: end, time }, from, mode) : EMPTY };
     setDraft(next);
@@ -204,77 +209,81 @@ const DatePicker: React.FC<Props> = ({
         config={{ freeContent: true, locale: config?.locale }}
       >
         <View style={styles.sheet}>
-          {multiple ? (
-            <SegmentedControl
-              value={side}
-              onChange={(next) => setSide(next as typeof side)}
-              options={(["start", "end"] as const).map((key) => ({
-                value: key,
-                label: toDisplay(draft[key], mode) || t(key === "start" ? "DatePicker.Start" : "DatePicker.End"),
-                accessibilityLabel:
-                  `${t(key === "start" ? "DatePicker.Start" : "DatePicker.End")} ${toDisplay(draft[key], mode)}`.trim(),
-              }))}
-            />
-          ) : null}
-          {mode === "datetime" ? (
-            <SegmentedControl
-              size="sm"
-              value={panel}
-              onChange={(next) => setPanel(next as typeof panel)}
-              options={[
-                { value: "date", label: current.day && !multiple ? formatDay(current.day) : t("DatePicker.Date") },
-                { value: "time", label: current.time && !multiple ? formatTime(current.time) : t("DatePicker.Time") },
-              ]}
-            />
-          ) : null}
-          {showClock ? (
-            <Clock
-              // Başlangıç ile bitiş arasında geçince liste seçili saate gider
-              key={side}
-              time={current.time}
-              min={getMinTime(current, lowerBound, mode)}
-              step={config?.step?.minutes}
-              locale={config?.locale}
-              onSelect={selectTime}
-            />
-          ) : (
-            <>
-              {config?.isShortcutButtons === false ? null : (
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  style={styles.shortcuts}
-                  contentContainerStyle={styles.shortcutsContent}
-                >
-                  {shortcuts.map((shortcut) => (
-                    <Button
-                      key={shortcut}
-                      variant="outlined"
-                      color="gray"
-                      size="sm"
-                      onPress={() => applyShortcut(shortcut)}
-                    >
-                      {t(`DatePicker.Shortcuts.${shortcut}`)}
-                    </Button>
-                  ))}
-                </ScrollView>
-              )}
-              <Month
-                key={calendarKey}
-                start={draft.start.day}
-                end={multiple ? draft.end.day : null}
-                min={lowerBound.day}
-                locale={config?.locale}
-                onSelect={selectDay}
+          {/* Yatay ekranda takvim kayar, alttaki düğmeler hep görünür */}
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+            {multiple ? (
+              <SegmentedControl
+                value={side}
+                onChange={(next) => setSide(next as typeof side)}
+                options={(["start", "end"] as const).map((key) => ({
+                  value: key,
+                  label: toDisplay(draft[key], mode) || t(key === "start" ? "DatePicker.Start" : "DatePicker.End"),
+                  accessibilityLabel:
+                    `${t(key === "start" ? "DatePicker.Start" : "DatePicker.End")} ${toDisplay(draft[key], mode)}`.trim(),
+                }))}
               />
-            </>
-          )}
+            ) : null}
+            {mode === "datetime" ? (
+              <SegmentedControl
+                size="sm"
+                value={panel}
+                onChange={(next) => setPanel(next as typeof panel)}
+                options={[
+                  { value: "date", label: current.day && !multiple ? formatDay(current.day) : t("DatePicker.Date") },
+                  { value: "time", label: current.time && !multiple ? formatTime(current.time) : t("DatePicker.Time") },
+                ]}
+              />
+            ) : null}
+            {showClock ? (
+              <Clock
+                // Başlangıç ile bitiş arasında geçince liste seçili saate gider
+                key={side}
+                time={current.time}
+                min={getMinTime(current, lowerBound, mode)}
+                step={config?.step?.minutes}
+                locale={config?.locale}
+                onSelect={selectTime}
+              />
+            ) : (
+              <>
+                {config?.isShortcutButtons === false ? null : (
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    style={styles.shortcuts}
+                    contentContainerStyle={styles.shortcutsContent}
+                  >
+                    {shortcuts.map((shortcut) => (
+                      <Button
+                        key={shortcut}
+                        variant="outlined"
+                        color="gray"
+                        size="sm"
+                        disabled={isShortcutDisabled(shortcut, new Date(), minimum)}
+                        onPress={() => applyShortcut(shortcut)}
+                      >
+                        {t(`DatePicker.Shortcuts.${shortcut}`)}
+                      </Button>
+                    ))}
+                  </ScrollView>
+                )}
+                <Month
+                  key={calendarKey}
+                  start={draft.start.day}
+                  end={multiple ? draft.end.day : null}
+                  min={lowerBound.day}
+                  locale={config?.locale}
+                  onSelect={selectDay}
+                />
+              </>
+            )}
+          </ScrollView>
           <View style={styles.footer}>
             <Button variant="borderless" color="red" size="lg" onPress={() => save({ start: EMPTY, end: EMPTY })}>
               {t("DatePicker.Button.Clear")}
             </Button>
             {mode === "time" ? (
-              <Button variant="borderless" color="gray" size="lg" onPress={() => selectTime(toTime(new Date()))}>
+              <Button variant="borderless" color="gray" size="lg" onPress={selectNow}>
                 {t("DatePicker.Button.Now")}
               </Button>
             ) : null}

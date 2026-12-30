@@ -25,6 +25,33 @@ class PHONE {
     return result;
   };
 
+  /**
+   * Yazılan metinden numaranın rakamlarını çıkarır. Silinen karakter maskenin boşluğu ya da parantezi ise ondan
+   * önceki rakam silinir; yoksa maske karakteri geri ekler ve silme takılırdı.
+   */
+  public ReadDigits = (countryCode: string, previous: string, next: string) => {
+    const digitsOf = (text: string) => text.replace(/\D/g, "");
+    const code = digitsOf(countryCode);
+    let digits = digitsOf(next);
+    // Otomatik doldurma numarayı ülke koduyla verir
+    if (next.trim().startsWith("+") && digits.startsWith(code)) digits = digits.slice(code.length);
+
+    if (next.length < previous.length && digits === digitsOf(previous)) {
+      let index = 0;
+      while (index < next.length && next[index] === previous[index]) index += 1;
+      const before = digitsOf(previous.slice(0, index)).length;
+      if (before > 0) digits = digits.slice(0, before - 1) + digits.slice(before);
+    }
+
+    return digits.slice(0, this.GetMaxLength(countryCode));
+  };
+
+  private GetMaxLength(countryCode: string): number {
+    const masks = this.countryMasks[countryCode];
+    if (!masks?.length) return 15; // E.164 max
+    return Math.max(...masks.map((item) => (typeof item === "string" ? item : item.mask).replace(/[^9]/g, "").length));
+  }
+
   private GetMaskByCountry(countryCode?: string, length?: number): string {
     const masks = countryCode ? this.countryMasks[countryCode] : undefined;
 

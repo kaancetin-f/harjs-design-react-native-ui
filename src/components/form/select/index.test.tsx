@@ -60,3 +60,12 @@ test("temizleme ekran okuyucu eylemiyle de yapılır; readOnly alan açılmaz", 
   await openSheet();
   expect(screen.queryByRole("radio")).toBeNull();
 });
+
+test("yalnız onChange verilince seçim görünür, etiketin silme adı dile uyar", async () => {
+  await render(<Select multiple label="Şehir" options={options} onChange={() => {}} config={{ locale: "en" }} />);
+  await openSheet();
+  await fireEvent.press(screen.getByRole("checkbox", { name: "Ankara" }));
+  await fireEvent.press(screen.getByRole("button", { name: "Done" }));
+  await settle();
+  expect(screen.getByLabelText(/^(Delete|Remove), Ankara$/, { includeHiddenElements: true })).toBeTruthy();
+});

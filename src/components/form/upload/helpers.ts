@@ -22,13 +22,24 @@ export const getFileError = (
 };
 
 /** Çoklu seçimde aynı adlı dosya ikinci kez eklenmez; ilerleme dosya adıyla izlenir. */
+const getUniqueName = (name: string, taken: Set<string>): string => {
+  const dot = name.lastIndexOf(".");
+  const [base, extension] = dot > 0 ? [name.slice(0, dot), name.slice(dot)] : [name, ""];
+  let next = name;
+  for (let count = 1; taken.has(next); count += 1) next = `${base} (${count})${extension}`;
+  return next;
+};
+
 export const mergeFiles = (current: UploadFile[], picked: UploadFile[], multiple: boolean): UploadFile[] => {
   const base = multiple ? current : [];
   const names = new Set(base.map((file) => file.name));
-  const unique = picked.filter((file) => {
-    if (names.has(file.name)) return false;
-    names.add(file.name);
-    return true;
+  const uris = new Set(base.map((file) => file.uri));
+  const unique = picked.flatMap((file) => {
+    if (uris.has(file.uri)) return [];
+    const name = getUniqueName(file.name, names);
+    uris.add(file.uri);
+    names.add(name);
+    return name === file.name ? [file] : [{ ...file, name }];
   });
   return [...base, ...(multiple ? unique : unique.slice(0, 1))];
 };

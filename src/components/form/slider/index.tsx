@@ -4,6 +4,7 @@ import type { AccessibilityActionEvent, GestureResponderEvent, StyleProp, TextSt
 import type Props from "./Props";
 import { radius, space } from "../../../assets/tokens/primitives";
 import { TOUCH_TARGET } from "../../../assets/tokens/scale";
+import useCleared from "../../../libs/core/application/hooks/useCleared";
 import useLocale from "../../../libs/core/application/hooks/useLocale";
 import useTheme from "../../../libs/core/application/hooks/useTheme";
 import SliderEN from "../../../libs/core/application/locales/slider/en";
@@ -73,6 +74,7 @@ const Slider: React.FC<Props> = ({
   const styles = useStyles();
   const tones = useTones();
   const t = useLocale(config?.locale, SliderTR, SliderEN);
+  useCleared(value, () => setUncontrolled(defaultValue));
 
   // variables
   const metrics = SLIDER_SIZE[size];

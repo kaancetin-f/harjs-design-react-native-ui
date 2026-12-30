@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import useCleared from "../../../../libs/core/application/hooks/useCleared";
 import Layout from "../../checkbox/group/Layout";
 import { RadioGroupContext } from "./context";
 import type Props from "./Props";
@@ -19,6 +20,9 @@ const RadioGroup: React.FC<Props> = ({
 }) => {
   // states
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
+
+  // hooks
+  useCleared(value, () => setUncontrolled(defaultValue));
 
   // variables
   // Verilmeyen ayar öğenin varsayılanını ezmesin

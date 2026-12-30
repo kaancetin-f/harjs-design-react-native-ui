@@ -137,3 +137,40 @@ test("Textarea çok satırlıdır", async () => {
   await render(<Input.Textarea label="Not" rows={3} />);
   expect(screen.getByLabelText("Not").props.multiline).toBe(true);
 });
+
+test("Input ve Input.Decimal değer undefined olunca boşalır", async () => {
+  const fields = (value?: string) => (
+    <>
+      <Input label="Ad" value={value} onChangeText={() => {}} />
+      <Input.Decimal label="Tutar" value={value} onChangeText={() => {}} />
+    </>
+  );
+  const { rerender } = await render(fields());
+  await fireEvent.changeText(screen.getByLabelText("Ad"), "12");
+  await fireEvent.changeText(screen.getByLabelText("Tutar"), "12");
+  await rerender(fields("12"));
+  await rerender(fields());
+  expect(screen.getByLabelText("Ad").props.value).toBe("");
+  expect(screen.getByLabelText("Tutar").props.value).toBe("");
+});
+
+test("Input.Phone sondan sonuna kadar silinir, ülke seçicisinin adı vardır", async () => {
+  const Example = () => {
+    const [value, setValue] = useState("555123");
+    return (
+      <Input.Phone
+        label="Tel"
+        options={[{ value: "+90", text: "+90" }]}
+        values={{ option: "+90", value }}
+        onChangeText={setValue}
+      />
+    );
+  };
+  await render(<Example />);
+  expect(screen.getByRole("combobox", { name: "Ülke kodu" })).toBeTruthy();
+  for (let left = 5; left >= 0; left -= 1) {
+    const { value } = screen.getByLabelText("Tel").props;
+    await fireEvent.changeText(screen.getByLabelText("Tel"), value.slice(0, -1));
+    expect(screen.getByLabelText("Tel").props.value.replace(/\D/g, "")).toHaveLength(left);
+  }
+});

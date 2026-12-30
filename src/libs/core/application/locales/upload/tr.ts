@@ -10,6 +10,7 @@ const UploadTR: IUploadLocale = {
 
   "Upload.Error.Type": "Bu dosya türü desteklenmiyor.",
   "Upload.Error.Size": "Dosya boyutu sınırı aşıyor.",
+  "Upload.Error.Pick": "Dosya seçilemedi. Lütfen tekrar deneyin.",
 
   "Upload.Files": "{0} dosya",
   "Upload.NoPreview": "Önizleme yok",

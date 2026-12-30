@@ -49,7 +49,12 @@ const Column: React.FC<ColumnProps> = ({ title, values, selected, isDisabled, on
   return (
     <View style={styles.column}>
       <Text style={styles.columnTitle}>{title}</Text>
-      <ScrollView ref={_scroll} showsVerticalScrollIndicator={false} onLayout={() => reveal(false)}>
+      <ScrollView
+        ref={_scroll}
+        nestedScrollEnabled
+        showsVerticalScrollIndicator={false}
+        onLayout={() => reveal(false)}
+      >
         {values.map((value) => {
           const disabled = isDisabled(value);
           const chosen = value === selected;

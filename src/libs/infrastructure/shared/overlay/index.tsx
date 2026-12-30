@@ -125,7 +125,10 @@ const Overlay: React.FC<OverlayProps> = ({
       statusBarTranslucent
       navigationBarTranslucent
       supportedOrientations={[...ORIENTATIONS]}
-      onRequestClose={onRequestClose}
+      // İşlem sürerken geri tuşu, üstünde yükleniyor katmanı duran pencereyi kapatmaz
+      onRequestClose={() => {
+        if (!layers.loading) onRequestClose();
+      }}
     >
       <Insets>
         <Surface id={id} entered={entered} {...surface}>

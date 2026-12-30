@@ -78,9 +78,14 @@ export default function Data() {
             {
               title: "Status",
               render: (user) => (
-                <Badge variant="surface" color={user.active ? "green" : "gray"}>
-                  {user.active ? "Active" : "Away"}
-                </Badge>
+                <View>
+                  <Badge
+                    variant="surface"
+                    color={user.active ? "green" : "gray"}
+                    icon={{ element: <Icon icon={user.active ? "CheckCircle" : "Clock"} /> }}
+                    text={user.active ? "Active" : "Away"}
+                  />
+                </View>
               ),
             },
           ]}

@@ -82,6 +82,19 @@ export const clampToMin = (moment: Moment, min: Moment, mode: Mode): Moment => {
   return { day, time };
 };
 
+/** Kısayolun bütün günleri sınırdan önceyse seçilecek bir şey yoktur. */
+export const isShortcutDisabled = (shortcut: Shortcut, now: Date, min: Moment): boolean =>
+  min.day !== null && isDayBefore(getShortcut(shortcut, now).end, min.day);
+
+/** Şu anki saati listedeki adıma indirir; sınırın altında kalırsa sınırdan sonraki ilk adıma çıkarır. */
+export const snapTime = (time: ClockTime, step = 1, min: ClockTime | null = null): ClockTime => {
+  const snapped = { hours: time.hours, minutes: Math.floor(time.minutes / step) * step };
+  if (!min || !isTimeBefore(snapped, min)) return snapped;
+  const next = Math.ceil(min.minutes / step) * step;
+  if (next < 60) return { hours: min.hours, minutes: next };
+  return min.hours < 23 ? { hours: min.hours + 1, minutes: 0 } : min;
+};
+
 /** Pazartesiyle başlayan ay çizelgesi: haftalar, ayın dışındaki yerler boş. */
 export const getWeeks = (year: number, month: number): (CalendarDay | null)[][] => {
   const offset = (new Date(year, month, 1).getDay() + 6) % 7;

@@ -12,6 +12,8 @@ export const motion = {
   transitionTimingFunction: cubicBezier(...ease.standard),
 } as const;
 
+export const reveal = { ...motion, transitionProperty: "height" } as const;
+
 const useStyles = createStyles((theme) => ({
   indicatorColor: { default: theme.color.iconPrimary, disabled: theme.color.iconDisabled },
   ...viewStyles({
@@ -26,7 +28,8 @@ const useStyles = createStyles((theme) => ({
     pressed: { backgroundColor: theme.color.transparentNeutral12 },
     title: { flex: 1 },
     panel: { padding: space[16] },
-    indicator: { width: ICON, height: ICON, alignItems: "center", justifyContent: "center" },
+    indicator: { flexShrink: 0, width: ICON, height: ICON, alignItems: "center", justifyContent: "center" },
+    clip: { position: "absolute", top: 0, width: ICON, overflow: "hidden" },
     bar: { position: "absolute", width: space[12], height: stroke["1-5"], borderRadius: radius.full },
   }),
   ...textStyles({

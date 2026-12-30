@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import type { StyleProp, TextStyle, ViewStyle } from "react-native";
 import type IProps from "./IProps";
 import { space } from "../../../assets/tokens/primitives";
@@ -38,6 +38,14 @@ const SegmentedControl: React.FC<IProps> = ({
   );
 
   // variables
+  // Öğeler eşit genişliktedir. Metinler belliyse her öğe en uzun metin kadar yer ister, böylece genişlik verilmeyen
+  // kontrolde metin kısalmaz
+  const icon = size === "sm" ? iconSize.sm : iconSize.md;
+  const sizer =
+    options.every(({ label }) => typeof label === "string" || typeof label === "number") &&
+    options.every((option) => Boolean(option.icon) === Boolean(options[0]?.icon))
+      ? options.map(({ label }) => String(label)).join("\n")
+      : undefined;
   const selectedIndex = options.findIndex((option) => option.value === current);
 
   // refs
@@ -75,24 +83,38 @@ const SegmentedControl: React.FC<IProps> = ({
             key={option.value}
             accessibilityRole="radio"
             accessibilityState={{ checked: selected, disabled: isDisabled }}
-            accessibilityLabel={option.accessibilityLabel}
+            // Gizli ölçü metni ada karışmasın
+            accessibilityLabel={option.accessibilityLabel ?? (sizer ? String(option.label) : undefined)}
             disabled={isDisabled}
             hitSlop={{ top: SMALL_SLOP, bottom: SMALL_SLOP }}
             onPress={() => {
               if (!selected) setCurrent(option.value);
             }}
-            style={({ pressed }) => [styles.option, pressed && !selected ? styles.pressed : undefined]}
+            style={({ pressed }) => [
+              styles.option,
+              sizer ? undefined : styles.equal,
+              pressed && !selected ? styles.pressed : undefined,
+            ]}
           >
             <GraphicContext.Provider
               value={{
                 color: isDisabled ? color.iconDisabled : selected ? color.iconPrimary : color.iconSecondary,
-                size: size === "sm" ? iconSize.sm : iconSize.md,
+                size: icon,
               }}
             >
-              {option.icon}
-              <TextContent numberOfLines={1} style={_textStyle}>
-                {option.label}
-              </TextContent>
+              <View style={styles.label}>
+                <View style={styles.content}>
+                  {option.icon}
+                  <TextContent numberOfLines={1} style={_textStyle}>
+                    {option.label}
+                  </TextContent>
+                </View>
+                {sizer ? (
+                  <View aria-hidden style={[styles.sizer, option.icon ? { paddingLeft: icon + space[4] } : undefined]}>
+                    <Text style={[styles.text, styles.selected]}>{sizer}</Text>
+                  </View>
+                ) : null}
+              </View>
             </GraphicContext.Provider>
           </Pressable>
         );

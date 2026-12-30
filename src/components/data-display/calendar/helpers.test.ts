@@ -64,3 +64,9 @@ test("çakışan etkinlikler yan yana dizilir, kısa etkinlik en az 20 dakika g�
 test("renk kimliğe bağlıdır", () => {
   assert.equal(getEventColor("a"), getEventColor("a"));
 });
+
+test("gece yarısı biten etkinlik ertesi günde görünmez", () => {
+  const [start, end] = [at(0, 0, 6).getTime(), at(23, 59, 6).getTime()];
+  assert.equal(eventsInRange([{ start: at(22), end: at(0, 0, 6) }], start, end).length, 0);
+  assert.equal(eventsInRange([{ start: at(0, 0, 6), end: at(0, 0, 6) }], start, end).length, 1);
+});

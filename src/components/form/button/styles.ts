@@ -121,6 +121,7 @@ const createRoles = (theme: Theme): Record<Color, ButtonRole> => {
       ...neutral,
       solid: color.backgroundDefault,
       solidPressed: color.backgroundNeutralWeaker,
+      onSolid: color.textPrimary,
       border: color.borderDefault,
       subtle: color.backgroundDefault,
       subtleText: color.textPrimary,

@@ -65,6 +65,8 @@ const NotificationProvider: React.FC<NotificationProviderProps> = ({
   const _confirmResolver = useRef<((value: boolean) => void) | null>(null);
   const _timers = useRef(new Map<string, { timeout?: ReturnType<typeof setTimeout>; endsAt: number; left?: number }>());
 
+  const _paused = useRef(false);
+
   // states
   const [items, setItems] = useState<NotificationItem[]>([]);
   const [confirm, setConfirm] = useState<ConfirmAskPayload & { open: boolean }>({
@@ -88,6 +90,11 @@ const NotificationProvider: React.FC<NotificationProviderProps> = ({
       clearTimeout(_timers.current.get(id)?.timeout);
       _timers.current.delete(id);
       if (delay <= 0 || !Number.isFinite(delay)) return;
+      // Süreler durmuşken gelen bildirim de bekler
+      if (_paused.current) {
+        _timers.current.set(id, { endsAt: Date.now() + delay, left: delay });
+        return;
+      }
       _timers.current.set(id, {
         timeout: setTimeout(() => remove(id), delay),
         endsAt: Date.now() + delay,
@@ -129,8 +136,10 @@ const NotificationProvider: React.FC<NotificationProviderProps> = ({
   // Kullanıcı bildirimleri okurken süreleri durur
   const handlePause = useCallback(
     (paused: boolean) => {
+      _paused.current = paused;
       new Map(_timers.current).forEach((timer, id) => {
         if (paused) {
+          if (timer.left !== undefined) return;
           clearTimeout(timer.timeout);
           timer.left = timer.endsAt - Date.now();
         } else if (timer.left !== undefined) {

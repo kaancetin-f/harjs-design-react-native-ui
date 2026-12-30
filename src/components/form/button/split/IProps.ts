@@ -5,6 +5,8 @@ interface IProps extends Omit<IButtonProps, "shape" | "position" | "ref"> {
   config?: IButtonProps["config"] & {
     /** Name of the arrow button for screen readers. */
     menuLabel?: string;
+    /** @default "tr" */
+    locale?: Intl.LocalesArgument;
   };
 }
 

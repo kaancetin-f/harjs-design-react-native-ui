@@ -126,8 +126,11 @@ const Drawer = <T extends object>({
     panels.length > 1 ? (
       <Tabs
         {...config?.tabs}
+        config={{ locale: config?.locale, ...config?.tabs?.config }}
         tabs={panels.map((panel) => ({ ...panel, content: withErrors(panel.content) }))}
-        activeTab={currentTab} onChange={selectTab} />
+        activeTab={currentTab}
+        onChange={selectTab}
+      />
     ) : (
       <TextContent style={styles.text}>{withErrors(panels[0]?.content)}</TextContent>
     );

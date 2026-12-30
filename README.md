@@ -78,7 +78,7 @@ The design uses Inter and JetBrains Mono. Components fall back to the system fon
 - **Charts:** Pie
 - **Icons:** Icon
 
-Layout, Menu, Breadcrumb, Tooltip, Splitter, Transfer List, Diagram, Gantt, Text Editor, Drag & Drop, Kanban Board and Tour of `@harjs/react-ui` are made for a mouse and a wide screen, so they are not in this package.
+Layout, Menu, Breadcrumb, Tooltip, Splitter, Transfer List, Diagram, Gantt, Text Editor, Drag & Drop, Kanban Board and Tour of `@harjs/react-ui` are made for a mouse and a wide screen, so they are not in this package. `Table` covers search, sorting, selection and pagination; column filters, inline editing, sub rows, tree view, row dragging, import/export and column management are not supported.
 
 ## Example app
 

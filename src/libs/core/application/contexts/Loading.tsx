@@ -8,7 +8,13 @@ type LoadingContextValue = { isLoading: boolean; setIsLoading: Dispatch<SetState
 
 const LoadingContext = createContext<LoadingContextValue>({ isLoading: false, setIsLoading: () => undefined });
 
-const LoadingProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+type LoadingProviderProps = {
+  children: ReactNode;
+  /** Language of the text read by screen readers. @default "tr" */
+  locale?: Intl.LocalesArgument;
+};
+
+const LoadingProvider: React.FC<LoadingProviderProps> = ({ children, locale }) => {
   // states
   const [isLoading, setIsLoading] = useState(false);
 
@@ -18,8 +24,8 @@ const LoadingProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   // variables
   const value = useMemo(() => ({ isLoading, setIsLoading }), [isLoading]);
   const layers = useMemo(
-    () => ({ ...parentLayers, loading: isLoading ? <Loading /> : null }),
-    [parentLayers, isLoading],
+    () => ({ ...parentLayers, loading: isLoading ? <Loading locale={locale} /> : null }),
+    [parentLayers, isLoading, locale],
   );
 
   return (

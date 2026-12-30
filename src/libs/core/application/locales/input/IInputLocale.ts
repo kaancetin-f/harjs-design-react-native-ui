@@ -1,6 +1,7 @@
 interface IInputLocale {
   "Input.Password.Show": string;
   "Input.Password.Hide": string;
+  "Input.Phone.Country": string;
   "Input.Tags.Label": string;
   "Input.Tags.Delete": string;
   "Input.Tags.Clear": string;
