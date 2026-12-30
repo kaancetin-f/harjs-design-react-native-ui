@@ -1,29 +1,19 @@
 import React, { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Animated, Pressable, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
-import type { CSSTransitionProperties } from "react-native-reanimated";
 import type IProps from "./IProps";
 import { radius, space, stroke } from "../../../assets/tokens/primitives";
-import { duration } from "../../../assets/tokens/scale";
+import { duration, ease } from "../../../assets/tokens/scale";
 import { GraphicContext } from "../../../libs/core/application/contexts/Graphic";
+import useColorTransition from "../../../libs/core/application/hooks/useColorTransition";
 import useControlled from "../../../libs/core/application/hooks/useControlled";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
 import useTheme from "../../../libs/core/application/hooks/useTheme";
+import useTransition from "../../../libs/core/application/hooks/useTransition";
 import COLOR from "../../../libs/infrastructure/shared/COLOR";
 import { useTones } from "../../../libs/infrastructure/shared/TONES";
 import ValidationText from "../../../libs/infrastructure/shared/ValidationText";
 import useStyles, { HIT_SLOP, ICON_RATIO, SWITCH_SIZE } from "./styles";
-
-const slide: CSSTransitionProperties = {
-  transitionProperty: ["left"],
-  transitionDuration: duration[150],
-  transitionTimingFunction: "ease",
-};
-const tint: CSSTransitionProperties = {
-  transitionProperty: ["backgroundColor"],
-  transitionDuration: duration[150],
-  transitionTimingFunction: "ease",
-};
 
 const Switch: React.FC<IProps> = ({
   checked,
@@ -80,14 +70,19 @@ const Switch: React.FC<IProps> = ({
       : "transparent";
   const iconBox = { width: metrics.thumb, height: metrics.thumb };
 
+  // hooks
+  const transition = { duration: duration[150], curve: ease.css, animated: !reducedMotion };
+  const slide = useTransition(left, transition);
+  const tint = useColorTransition(background, transition);
+
   // refs
   const _trackStyle: StyleProp<ViewStyle>[] = [
     styles.track,
-    { width: metrics.width, height: metrics.height, borderRadius: corner, backgroundColor: background },
+    { width: metrics.width, height: metrics.height, borderRadius: corner },
   ];
   if (disabled) _trackStyle.push(styles.disabled);
 
-  const _handleStyle: StyleProp<ViewStyle>[] = [styles.handle, { ...iconBox, left, borderRadius: corner }];
+  const _handleStyle: StyleProp<ViewStyle>[] = [styles.handle, { ...iconBox, left: 0, borderRadius: corner }];
   if (on && soft) _handleStyle.push({ backgroundColor: tone.solid });
 
   return (
@@ -106,7 +101,7 @@ const Switch: React.FC<IProps> = ({
         style={styles.press}
       >
         <View style={styles.row}>
-          <Animated.View style={[_trackStyle, reducedMotion ? undefined : tint]}>
+          <Animated.View style={[_trackStyle, { backgroundColor: tint }]}>
             <View style={[styles.line, { borderColor: line, borderRadius: corner }]} />
             <GraphicContext.Provider value={{ color: theme.color.iconOnDark, size: metrics.thumb * ICON_RATIO }}>
               {icon?.checked && on ? <View style={[styles.icon, iconBox, { left: inset }]}>{icon.checked}</View> : null}
@@ -114,7 +109,7 @@ const Switch: React.FC<IProps> = ({
                 <View style={[styles.icon, iconBox, { right: inset }]}>{icon.unchecked}</View>
               ) : null}
             </GraphicContext.Provider>
-            <Animated.View style={[_handleStyle, reducedMotion ? undefined : slide]} />
+            <Animated.View style={[_handleStyle, { transform: [{ translateX: slide }] }]} />
           </Animated.View>
           {label ? (
             <Text style={[styles.label, styles.labelType[metrics.text], disabled ? styles.disabledText : undefined]}>

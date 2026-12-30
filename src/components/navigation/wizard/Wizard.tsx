@@ -2,11 +2,11 @@ import React, { useEffect, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import type { LayoutRectangle, ScrollViewInstance } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
 import type IProps from "./IProps";
 import { space } from "../../../assets/tokens/primitives";
 import { iconSize } from "../../../assets/tokens/scale";
 import useLocale from "../../../libs/core/application/hooks/useLocale";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
 import useTheme from "../../../libs/core/application/hooks/useTheme";
 import WizardEN from "../../../libs/core/application/locales/wizard/en";
 import WizardTR from "../../../libs/core/application/locales/wizard/tr";
@@ -14,9 +14,9 @@ import SlideIndicator from "../../../libs/infrastructure/shared/SlideIndicator";
 import TextContent from "../../../libs/infrastructure/shared/TextContent";
 import type { StepProps } from "../../../libs/infrastructure/types";
 import Button from "../../form/button/Button";
-import { Icon } from "../../icons";
 import { getStepStatus } from "../steps/helpers";
-import { progressTransition } from "../steps/styles";
+import ProgressBar from "../steps/ProgressBar";
+import StepIcon from "../steps/StepIcon";
 import useSteps from "../steps/useSteps";
 import useStyles from "./styles";
 
@@ -104,7 +104,7 @@ const Wizard = <TData extends object>({
         onPress={() => goTo(index)}
         style={({ pressed }) => [styles.step, pressed ? styles.stepPressed : undefined]}
       >
-        <Icon icon={icon} size={iconSize.md} color={color} />
+        <StepIcon icon={icon} size={iconSize.md} color={color} />
         {index === active ? <Text style={styles.stepTitle}>{step.title}</Text> : null}
       </Pressable>
     );
@@ -159,9 +159,7 @@ const Wizard = <TData extends object>({
           style={styles.progress}
         >
           <View style={styles.track}>
-            <Animated.View
-              style={[styles.fill, { width: `${progress}%` }, reducedMotion ? undefined : progressTransition]}
-            />
+            <ProgressBar percent={progress} style={styles.fill} />
           </View>
           <Text style={styles.count}>
             {`${current ? active + 1 : 0}/${steps.length} ${t("Wizard.Title.Complete")}`}

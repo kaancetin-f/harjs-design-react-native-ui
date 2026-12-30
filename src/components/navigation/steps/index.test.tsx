@@ -55,3 +55,10 @@ test("automatic steps hide the buttons and block pressing", async () => {
   expect(screen.queryByText("Next")).toBeNull();
   expect(screen.getByRole("button", { name: /Address/ })).toBeDisabled();
 });
+
+test("a step takes a package icon name or your own element", async () => {
+  const own = [{ ...steps[0], icon: <Text>★</Text> }, { ...steps[1], icon: "File" as const }, steps[2]];
+  await render(<Steps steps={own} config={{ locale: "en" }} />);
+
+  expect(screen.getByText("★", { includeHiddenElements: true })).toBeTruthy();
+});

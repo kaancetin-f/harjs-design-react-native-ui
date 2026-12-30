@@ -1,8 +1,8 @@
 import React, { useMemo } from "react";
 import { Text, View } from "react-native";
-import Svg, { Circle } from "react-native-svg";
 import type IProps from "./IProps";
 import { palette } from "../../../assets/tokens/primitives";
+import Ring from "../../../libs/infrastructure/shared/Ring";
 import { formatPercent, getArcs, getSlices } from "./helpers";
 import useStyles, { PIE } from "./styles";
 
@@ -12,41 +12,25 @@ const Pie: React.FC<IProps> = ({ title, data, size = PIE.size, style, ...attribu
   const slices = useMemo(() => getSlices(data), [data]);
   const arcs = useMemo(() => getArcs(slices), [slices]);
 
-  // variables
-  const center = size / 2;
-  const ringRadius = center - PIE.ring / 2;
-  const length = 2 * Math.PI * ringRadius;
-
   return (
     <View {...attributes} style={[styles.root, style]}>
       <Text accessibilityRole="header" style={styles.title}>
         {title}
       </Text>
       <View style={styles.body}>
-        <View aria-hidden style={{ width: size, height: size, transform: [{ rotate: "-90deg" }] }}>
-          <Svg width={size} height={size}>
-            {arcs.map((arc) => (
-              <Circle
-                key={arc.key}
-                cx={center}
-                cy={center}
-                r={ringRadius}
-                fill="none"
-                stroke={palette[arc.background]}
-                strokeWidth={PIE.ring}
-                strokeDasharray={[(length * arc.length) / 100, length]}
-                strokeDashoffset={(-length * arc.start) / 100}
-              />
-            ))}
-            <Circle
-              cx={center}
-              cy={center}
-              r={center - PIE.ring - PIE.inner / 2}
-              fill="none"
-              stroke={styles.inner}
-              strokeWidth={PIE.inner}
+        <View aria-hidden style={{ width: size, height: size }}>
+          {arcs.map((arc) => (
+            <Ring
+              key={arc.key}
+              size={size}
+              strokeWidth={PIE.ring}
+              color={palette[arc.background]}
+              start={(arc.start * 360) / 100}
+              sweep={(arc.length * 360) / 100}
+              style={styles.arc}
             />
-          </Svg>
+          ))}
+          <View style={styles.inner} />
         </View>
         <View style={styles.legend}>
           {slices.map((slice) => {

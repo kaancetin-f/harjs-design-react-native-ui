@@ -1,7 +1,8 @@
 import { useMemo, useRef } from "react";
-import { Animated, PanResponder, Platform } from "react-native";
+import { Animated, PanResponder } from "react-native";
 import type { PanResponderInstance } from "react-native";
 import { space } from "../../../assets/tokens/primitives";
+import { NATIVE_DRIVER } from "../../core/application/hooks/useTransition";
 import { isDismissed, isSwipe, travel } from "./swipe";
 import type { SwipeDirection } from "./swipe";
 
@@ -13,9 +14,6 @@ type Swipe = {
 };
 
 type SwipeOptions = { directions: SwipeDirection[]; onDismiss: () => void; disabled?: boolean };
-
-// Native sürücü web'de yoktur, uyarı yazar
-const useNativeDriver = Platform.OS !== "web";
 
 /** Öğeyi parmakla sürükletir; yeterince uzağa ya da hızlı çekilince `onDismiss` çağırır, yoksa yerine döner. */
 const useSwipe = ({ directions, onDismiss, disabled }: SwipeOptions): Swipe => {
@@ -29,7 +27,7 @@ const useSwipe = ({ directions, onDismiss, disabled }: SwipeOptions): Swipe => {
 
   // hooks
   const responder = useMemo(() => {
-    const settle = () => Animated.spring(_offset, { toValue: 0, useNativeDriver, bounciness: 0 }).start();
+    const settle = () => Animated.spring(_offset, { toValue: 0, useNativeDriver: NATIVE_DRIVER, bounciness: 0 }).start();
 
     return PanResponder.create({
       onMoveShouldSetPanResponder: (_, { dx, dy }) =>

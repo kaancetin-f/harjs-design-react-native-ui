@@ -1,16 +1,19 @@
 import React, { useMemo, useState } from "react";
-import { Animated as NativeAnimated, Text, View } from "react-native";
+import { Animated, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
-import Animated, { useReducedMotion } from "react-native-reanimated";
 import type { NotificationItem } from "./IProps";
 import { duration, iconSize } from "../../../assets/tokens/scale";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
+import useTransition from "../../../libs/core/application/hooks/useTransition";
+import Motion from "../../../libs/infrastructure/shared/Motion";
 import useSwipe from "../../../libs/infrastructure/shared/useSwipe";
 import type { Icons } from "../../../libs/infrastructure/types";
 import Button from "../../form/button/Button";
 import { Icon } from "../../icons";
 import Spinner from "../spinner";
 import type { StackLayer } from "./helpers";
-import useStyles, { enter, restack, STEP, timeline } from "./styles";
+import useStyles, { ENTER_FROM, STEP } from "./styles";
+import Timeline from "./Timeline";
 import type { NotificationStatus } from "./types";
 
 const STATUS_ICON: Record<NotificationStatus, Icons> = {
@@ -44,28 +47,33 @@ const Item: React.FC<ItemProps> = ({ item, edge, layer, paused, closeLabel, onCl
   const elapsed = useMemo(() => Date.now() - item.startedAt, [item.startedAt]);
   const swipe = useSwipe({ directions: ["left", "right"], onDismiss: () => onClose(item.id) });
 
+  const shift = useTransition(layer ? layer.step * (edge === "top" ? STEP : -STEP) : 0, {
+    duration: duration[220],
+    animated: !reducedMotion,
+  });
+
   // variables
   const urgent = item.status === "error" || item.status === "warning";
   const timed = !item.pending && item.duration > 0 && Number.isFinite(item.duration);
-  const shift = layer ? layer.step * (edge === "top" ? STEP : -STEP) : 0;
 
   // refs
-  const _itemStyle: StyleProp<ViewStyle>[] = [
-    layer ? [styles.stacked, { [edge]: 0, zIndex: layer.step }] : undefined,
-    { transform: [{ translateY: shift }] },
-    reducedMotion ? undefined : (restack as ViewStyle),
-  ];
+  const _layerStyle: StyleProp<ViewStyle> = layer ? [styles.stacked, { [edge]: 0, zIndex: layer.step }] : undefined;
 
   return (
     <Animated.View
       onLayout={({ nativeEvent }) => onHeight(item.id, nativeEvent.layout.height)}
-      style={_itemStyle}
+      style={[_layerStyle, { transform: [{ translateY: shift }] }]}
     >
-      <NativeAnimated.View {...swipe.handlers} style={swipe.style}>
-        <Animated.View
+      <Animated.View {...swipe.handlers} style={swipe.style}>
+        <Motion
+          visible
+          appear={entering}
+          animated={!reducedMotion}
+          from={ENTER_FROM[edge]}
+          duration={duration[280]}
           accessibilityRole={urgent ? "alert" : undefined}
           accessibilityLiveRegion={urgent ? "assertive" : "polite"}
-          style={[styles.item, entering && !reducedMotion ? enter[edge] : undefined]}
+          style={styles.item}
         >
           <View aria-hidden style={styles.status}>
             {item.pending ? (
@@ -91,14 +99,11 @@ const Item: React.FC<ItemProps> = ({ item, edge, layer, paused, closeLabel, onCl
           {/* Yığında yalnız öndeki bildirimin süresi görünür */}
           {timed && (!layer || layer.front) ? (
             <View aria-hidden style={styles.track}>
-              <Animated.View
-                key={item.startedAt}
-                style={[styles.fill, timeline(item.duration, elapsed, paused)]}
-              />
+              <Timeline key={item.startedAt} total={item.duration} elapsed={elapsed} paused={paused} />
             </View>
           ) : null}
-        </Animated.View>
-      </NativeAnimated.View>
+        </Motion>
+      </Animated.View>
     </Animated.View>
   );
 };

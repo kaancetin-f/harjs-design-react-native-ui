@@ -1,47 +1,43 @@
 import React, { useContext } from "react";
-import { Platform } from "react-native";
-import Svg, { Path } from "react-native-svg";
-import type { SvgProps } from "react-native-svg";
+import { Image } from "react-native";
+import type { ImageProps } from "react-native";
+import { ICON_IMAGES } from "../../assets/images";
+import { iconSize } from "../../assets/tokens/scale";
 import { GraphicContext } from "../../libs/core/application/contexts/Graphic";
 import useTheme from "../../libs/core/application/hooks/useTheme";
+import { toImageSource } from "../../libs/infrastructure/shared/IMAGE";
 import type { Icons } from "../../libs/infrastructure/types";
-import { iconSize } from "../../assets/tokens/scale";
-import { ICON_PATHS } from "./paths";
 
 export type IconProps = {
   icon: Icons;
   size?: number;
   /** Verilmezse içinde bulunduğu bileşenin rengi, o da yoksa Icon/primary kullanılır. */
   color?: string;
-} & Omit<SvgProps, "children" | "color" | "width" | "height" | "viewBox">;
+} & Omit<ImageProps, "children" | "source" | "src" | "srcSet" | "tintColor" | "width" | "height" | "resizeMode">;
 
-// SVG kökü aria-hidden'ı cihazda, cihaz niteliklerini de web'de tanımaz
-const HIDDEN =
-  Platform.OS === "web"
-    ? { "aria-hidden": true }
-    : ({ accessibilityElementsHidden: true, importantForAccessibility: "no-hide-descendants" } as const);
-
-const Icon: React.FC<IconProps> = ({ icon, size, color, ...attributes }) => {
+const Icon: React.FC<IconProps> = ({ icon, size, color, style, ...attributes }) => {
   // hooks
   const theme = useTheme();
   const graphic = useContext(GraphicContext);
 
   // variables
-  const d = ICON_PATHS[icon];
+  const source = ICON_IMAGES[icon];
   const resolvedSize = size ?? graphic.size ?? iconSize.sm;
 
-  if (!d) return null;
+  if (!source) return null;
 
   return (
-    <Svg
-      {...HIDDEN}
+    <Image
+      aria-hidden
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      fadeDuration={0}
       {...attributes}
-      viewBox="0 0 256 256"
-      width={resolvedSize}
-      height={resolvedSize}
-    >
-      <Path d={d} fill={color ?? graphic.color ?? theme.color.iconPrimary} />
-    </Svg>
+      source={toImageSource(source)}
+      resizeMode="contain"
+      tintColor={color ?? graphic.color ?? theme.color.iconPrimary}
+      style={[{ width: resolvedSize, height: resolvedSize }, style]}
+    />
   );
 };
 

@@ -1,8 +1,7 @@
-import { cubicBezier } from "react-native-reanimated";
 import type { DimensionValue } from "react-native";
 import { shadow } from "../../../assets/tokens/effects";
 import { radius, space } from "../../../assets/tokens/primitives";
-import { duration, ease, size } from "../../../assets/tokens/scale";
+import { size } from "../../../assets/tokens/scale";
 import createStyles, { textStyles, viewStyles } from "../../../libs/infrastructure/shared/createStyles";
 import { type } from "../../../libs/infrastructure/shared/TYPE";
 import type { DrawerSizes } from "../../../libs/infrastructure/types";
@@ -19,12 +18,6 @@ export const DRAWER_WIDTH: Record<DrawerSizes, DimensionValue> = {
   "5xl": "90%",
   "6xl": "95%",
   full: "100%",
-};
-
-export const motion = {
-  transitionProperty: "transform" as const,
-  transitionDuration: duration[260],
-  transitionTimingFunction: cubicBezier(...ease.emphasized),
 };
 
 const useStyles = createStyles((theme) => ({

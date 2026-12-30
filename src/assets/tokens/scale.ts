@@ -106,4 +106,9 @@ export const ease = {
   standard: [0, 0, 0.2, 1],
   emphasized: [0.22, 1, 0.36, 1],
   move: [0.2, 0, 0, 1],
+  // CSS'teki ease, ease-out, ease-in-out ve linear
+  css: [0.25, 0.1, 0.25, 1],
+  out: [0, 0, 0.58, 1],
+  inOut: [0.42, 0, 0.58, 1],
+  linear: [0, 0, 1, 1],
 } as const;

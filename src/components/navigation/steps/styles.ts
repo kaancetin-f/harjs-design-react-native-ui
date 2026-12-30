@@ -1,15 +1,6 @@
-import { cubicBezier } from "react-native-reanimated";
-import type { CSSTransitionProperties } from "react-native-reanimated";
 import { radius, space, stroke } from "../../../assets/tokens/primitives";
-import { duration, ease } from "../../../assets/tokens/scale";
 import createStyles, { textStyles, viewStyles } from "../../../libs/infrastructure/shared/createStyles";
 import { type } from "../../../libs/infrastructure/shared/TYPE";
-
-export const progressTransition: CSSTransitionProperties = {
-  transitionProperty: ["width"],
-  transitionDuration: duration[260],
-  transitionTimingFunction: cubicBezier(...ease.emphasized),
-};
 
 const useStyles = createStyles((theme) => ({
   ...viewStyles({

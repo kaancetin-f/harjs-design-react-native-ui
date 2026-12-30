@@ -1,6 +1,8 @@
 import React, { createContext, useMemo } from "react";
 import type { ReactNode } from "react";
 import { useColorScheme } from "react-native";
+import { DEFAULT_INSETS, InsetsContext } from "./Insets";
+import type { Insets } from "./Insets";
 import { createTheme } from "./theme";
 import type { FontConfig, Theme, ThemePreference } from "./theme";
 
@@ -10,11 +12,16 @@ type HarProviderProps = {
   theme?: ThemePreference;
   /** Uygulamanın yüklediği fontlar; verilmezse sistem fontu kullanılır. */
   fonts?: FontConfig;
+  /**
+   * Çentik, durum çubuğu ve hareket çubuğu payları. Modal, Drawer, Notification ve diğer katmanlar bu payları
+   * boş bırakır; uygulama hangi yolla ölçüyorsa (örneğin `useSafeAreaInsets()`) değeri buraya verir.
+   */
+  insets?: Partial<Insets>;
 };
 
 const HarContext = createContext<Theme>(createTheme("light"));
 
-const HarProvider: React.FC<HarProviderProps> = ({ children, theme = "system", fonts }) => {
+const HarProvider: React.FC<HarProviderProps> = ({ children, theme = "system", fonts, insets }) => {
   // hooks
   const scheme = useColorScheme();
 
@@ -26,8 +33,14 @@ const HarProvider: React.FC<HarProviderProps> = ({ children, theme = "system", f
   // hooks
   // eslint-disable-next-line react-hooks/exhaustive-deps -- fonts yerine içeriğini taşıyan fontKey izlenir
   const value = useMemo(() => createTheme(mode, fonts), [mode, fontKey]);
+  const { top, right, bottom, left } = { ...DEFAULT_INSETS, ...insets };
+  const edges = useMemo(() => ({ top, right, bottom, left }), [top, right, bottom, left]);
 
-  return <HarContext.Provider value={value}>{children}</HarContext.Provider>;
+  return (
+    <HarContext.Provider value={value}>
+      <InsetsContext.Provider value={edges}>{children}</InsetsContext.Provider>
+    </HarContext.Provider>
+  );
 };
 
 HarProvider.displayName = "HarProvider";

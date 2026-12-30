@@ -1,6 +1,5 @@
-import { cubicBezier } from "react-native-reanimated";
 import { opacity, palette, radius, space, stroke } from "../../../assets/tokens/primitives";
-import { controlSize, duration, ease, iconSize } from "../../../assets/tokens/scale";
+import { controlSize, iconSize } from "../../../assets/tokens/scale";
 import { fontSize, letterSpacing, lineHeight } from "../../../assets/tokens/typography";
 import type { Theme } from "../../../libs/core/application/contexts/theme";
 import COLOR from "../../../libs/infrastructure/shared/COLOR";
@@ -145,12 +144,6 @@ const useStyles = createStyles((theme) => ({
     iconPrimary: theme.color.iconPrimary,
     iconSecondary: theme.color.iconSecondary,
   } satisfies ButtonTones,
-  // Caner: renk değişimi anlık, basılıyken 160ms içinde 0.97'ye küçülür
-  motion: {
-    transitionProperty: "transform",
-    transitionDuration: duration[160],
-    transitionTimingFunction: cubicBezier(...ease.emphasized),
-  } as const,
   ...viewStyles({
     root: { flexDirection: "row", alignItems: "center", justifyContent: "center", borderWidth: stroke[1] },
     dashed: { borderStyle: "dashed" },
@@ -162,8 +155,6 @@ const useStyles = createStyles((theme) => ({
     iconOnly: { aspectRatio: 1, paddingHorizontal: space[0] },
     circle: { borderRadius: radius.full },
     absolute: { position: "absolute" },
-    resting: { transform: [{ scale: 1 }] },
-    pressed: { transform: [{ scale: 0.97 }] },
   }),
   ...textStyles({
     label: { flexShrink: 1, ...theme.font("interface", "strong") },

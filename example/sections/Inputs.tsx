@@ -30,7 +30,7 @@ export default function Inputs() {
         <Input placeholder="Dashed variant" variant="dashed" color="green" />
         <Input placeholder="With an icon">
           <Input.Icon position="start">
-            <Icon icon="Envelope" />
+            <Icon icon="User" />
           </Input.Icon>
         </Input>
         <Input placeholder="harjs.design">

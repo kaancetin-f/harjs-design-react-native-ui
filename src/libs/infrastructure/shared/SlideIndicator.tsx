@@ -1,16 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { Animated } from "react-native";
 import type { LayoutRectangle, StyleProp, ViewStyle } from "react-native";
-import Animated, { cubicBezier, useReducedMotion } from "react-native-reanimated";
-import type { CSSTransitionProperties } from "react-native-reanimated";
 import { duration, ease } from "../../../assets/tokens/scale";
+import useReducedMotion from "../../core/application/hooks/useReducedMotion";
+import useTransition from "../../core/application/hooks/useTransition";
 
 type SlideIndicatorProps = { rect: Partial<LayoutRectangle>; style?: StyleProp<ViewStyle> };
-
-const transition: CSSTransitionProperties = {
-  transitionProperty: ["left", "top", "width", "height"],
-  transitionDuration: duration[200],
-  transitionTimingFunction: cubicBezier(...ease.emphasized),
-};
 
 /** Seçili öğenin ölçüsüne kayan gösterge (Tabs, Segmented Control). */
 const SlideIndicator: React.FC<SlideIndicatorProps> = ({ rect, style }) => {
@@ -19,9 +14,16 @@ const SlideIndicator: React.FC<SlideIndicatorProps> = ({ rect, style }) => {
 
   // hooks
   const reducedMotion = useReducedMotion();
-
-  // variables
-  const { x: left, y: top, width, height } = rect;
+  const options = {
+    duration: duration[200],
+    curve: ease.emphasized,
+    animated: placed && !reducedMotion,
+    native: false,
+  };
+  const left = useTransition(rect.x ?? 0, options);
+  const top = useTransition(rect.y ?? 0, options);
+  const width = useTransition(rect.width ?? 0, options);
+  const height = useTransition(rect.height ?? 0, options);
 
   // useEffects
   // İlk yerleşim geçişsizdir; sonraki seçimler kayarak gelir
@@ -37,8 +39,11 @@ const SlideIndicator: React.FC<SlideIndicatorProps> = ({ rect, style }) => {
       style={[
         { position: "absolute" },
         style,
-        { left, top, width, height },
-        placed && !reducedMotion ? transition : undefined,
+        // Verilmeyen kenarı `style` belirler
+        rect.x === undefined ? undefined : { left },
+        rect.y === undefined ? undefined : { top },
+        rect.width === undefined ? undefined : { width },
+        rect.height === undefined ? undefined : { height },
       ]}
     />
   );

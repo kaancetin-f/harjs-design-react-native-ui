@@ -13,12 +13,9 @@ export const SPINNER_SIZE: Record<Sizes, { size: number; strokeWidth: number }> 
   "2xl": { size: space[40], strokeWidth: stroke[3] },
 };
 
-export const spin = {
-  animationName: { to: { transform: [{ rotate: "360deg" }] } },
-  animationDuration: duration[650],
-  animationIterationCount: "infinite",
-  animationTimingFunction: "linear",
-} as const;
+/** Caner: 295 derecelik yay. Kalan 65 derece boşluktur. */
+export const ARC = 295;
+export const TURN = duration[650];
 
 const useStyles = createStyles((theme) => ({
   status: {

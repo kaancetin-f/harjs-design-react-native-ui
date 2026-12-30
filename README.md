@@ -5,10 +5,10 @@ The React Native sibling of [`@harjs/react-ui`](https://github.com/kaancetin-f/h
 ## Installation
 
 ```bash
-npx expo install @harjs/react-native-ui react-native-reanimated react-native-worklets react-native-svg react-native-safe-area-context
+npm install @harjs/react-native-ui
 ```
 
-Without Expo, install the same packages with npm, add `react-native-worklets/plugin` as the last plugin in `babel.config.js` and run `pod install`.
+The package has no native code and needs no other library, Babel plugin or `pod install`.
 
 Requires React Native 0.88 or newer.
 
@@ -27,6 +27,26 @@ export default function App() {
 ```
 
 `HarProvider` follows the device theme. Pass `theme="light"` or `theme="dark"` to fix it.
+
+### Safe area
+
+React Native does not report the size of the notch and the home indicator. Pass them to `HarProvider` so that Modal, Drawer, Notification and other overlays stay clear of them, for example with `react-native-safe-area-context`:
+
+```tsx
+const insets = useSafeAreaInsets();
+
+<HarProvider insets={insets}>
+```
+
+Without `insets`, only the height of the Android status bar is taken into account.
+
+### Icons
+
+`Icon` holds only the icons that the components draw themselves, as PNG files. For your own icons, pass any element:
+
+```tsx
+<Button icon={{ element: <Image source={require("./heart.png")} style={{ width: 20, height: 20 }} /> }}>Like</Button>
+```
 
 ### Overlays
 

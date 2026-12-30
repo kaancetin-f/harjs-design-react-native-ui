@@ -1,8 +1,10 @@
 import React, { memo } from "react";
-import Animated, { useReducedMotion } from "react-native-reanimated";
-import Svg, { Circle } from "react-native-svg";
-import { trackGeometry } from "./helpers";
-import { spin } from "./styles";
+import { Animated } from "react-native";
+import { ease } from "../../../assets/tokens/scale";
+import useLoop from "../../../libs/core/application/hooks/useLoop";
+import useReducedMotion from "../../../libs/core/application/hooks/useReducedMotion";
+import Ring from "../../../libs/infrastructure/shared/Ring";
+import { ARC, TURN } from "./styles";
 
 type TrackProps = { size: number; strokeWidth: number; color: string };
 
@@ -10,23 +12,18 @@ type TrackProps = { size: number; strokeWidth: number; color: string };
 const Track: React.FC<TrackProps> = ({ size, strokeWidth, color }) => {
   // hooks
   const reducedMotion = useReducedMotion();
-
-  // variables
-  const { center, radius, dash } = trackGeometry(size, strokeWidth);
+  const progress = useLoop(TURN, ease.linear, !reducedMotion);
 
   return (
-    <Animated.View style={[{ width: size, height: size }, reducedMotion ? undefined : spin]}>
-      <Svg width={size} height={size}>
-        <Circle
-          cx={center}
-          cy={center}
-          r={radius}
-          fill="none"
-          stroke={color}
-          strokeWidth={strokeWidth}
-          strokeDasharray={dash}
-        />
-      </Svg>
+    <Animated.View
+      style={{
+        width: size,
+        height: size,
+        transform: [{ rotate: progress.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] }) }],
+      }}
+    >
+      {/* Boşluk eskisi gibi üstten sola uzanır: SVG yayı saat 3 yönünden başlar */}
+      <Ring size={size} strokeWidth={strokeWidth} color={color} start={90} sweep={ARC} />
     </Animated.View>
   );
 };

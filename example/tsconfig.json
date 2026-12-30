@@ -7,5 +7,5 @@
       "@harjs/react-native-ui": ["../src/index.ts"]
     }
   },
-  "include": ["*.ts", "*.tsx"]
+  "include": ["*.ts", "*.tsx", "../src/assets/png.d.ts"]
 }

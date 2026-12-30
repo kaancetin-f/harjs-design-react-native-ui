@@ -42,10 +42,6 @@ const fixtures = {
         expo: "~58.1.5",
         react: "19.3.0",
         "react-native": "0.88.2",
-        "react-native-reanimated": "4.7.1",
-        "react-native-safe-area-context": "5.11.1",
-        "react-native-svg": "15.16.0",
-        "react-native-worklets": "0.13.3",
       },
       devDependencies: { "@types/react": "~19.3.0", typescript: "~6.0.3" },
     },
@@ -72,10 +68,6 @@ registerRootComponent(App);
       dependencies: {
         react: "19.3.0",
         "react-native": "0.89.1",
-        "react-native-reanimated": "4.9.0",
-        "react-native-safe-area-context": "5.11.1",
-        "react-native-svg": "15.16.2",
-        "react-native-worklets": "0.15.0",
       },
       devDependencies: {
         "@babel/core": "^7.25.2",
@@ -93,7 +85,7 @@ import App from "./App";
 AppRegistry.registerComponent("compat", () => App);
 `,
       "babel.config.js": `
-module.exports = { presets: ["module:@react-native/babel-preset"], plugins: ["react-native-worklets/plugin"] };
+module.exports = { presets: ["module:@react-native/babel-preset"] };
 `,
       "metro.config.js": `
 const { getDefaultConfig } = require("@react-native/metro-config");
