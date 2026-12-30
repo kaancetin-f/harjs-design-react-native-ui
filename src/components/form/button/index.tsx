@@ -1,10 +1,17 @@
 import ButtonBase from "./Button";
+import ButtonAction from "./action";
 import ButtonGroup from "./group";
+import ButtonSplit from "./split";
 
-type ButtonComponent = typeof ButtonBase & { Group: typeof ButtonGroup };
+type ButtonComponent = typeof ButtonBase & {
+  Group: typeof ButtonGroup;
+  Action: typeof ButtonAction;
+  Split: typeof ButtonSplit;
+};
 
-// Button.Action ve Button.Split 2. dalgada eklenecek
 const Button = ButtonBase as ButtonComponent;
 Button.Group = ButtonGroup;
+Button.Action = ButtonAction;
+Button.Split = ButtonSplit;
 
 export default Button;

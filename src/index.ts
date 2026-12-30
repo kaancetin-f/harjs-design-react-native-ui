@@ -19,9 +19,14 @@ import Typography from "./components/data-display/typography";
 
 // Feedback
 import Alert from "./components/feedback/alert";
+import Drawer from "./components/feedback/drawer";
+import Loading from "./components/feedback/loading";
+import Modal from "./components/feedback/modal";
+import Popover from "./components/feedback/popover";
 import Progress from "./components/feedback/progress";
 import Skeleton from "./components/feedback/skeleton";
 import Spinner from "./components/feedback/spinner";
+import ToggleTip from "./components/feedback/toggle-tip";
 
 // Layout
 import GridSystem from "./components/layout/grid-system";
@@ -30,8 +35,8 @@ import GridSystem from "./components/layout/grid-system";
 import Icon from "./components/icons";
 
 // Config
-import { HarProvider } from "./libs/core/application/contexts";
-import { useTheme } from "./libs/core/application/hooks";
+import { HarProvider, LoadingProvider, NotificationProvider } from "./libs/core/application/contexts";
+import { useConfirm, useLoading, useNotification, useTheme } from "./libs/core/application/hooks";
 
 // Charts
 export { Pie };
@@ -55,7 +60,7 @@ export {
 };
 
 // Feedback
-export { Alert, Progress, Skeleton, Spinner };
+export { Alert, Drawer, Loading, Modal, Popover, Progress, Skeleton, Spinner, ToggleTip };
 
 // Layout
 export { GridSystem };
@@ -64,4 +69,12 @@ export { GridSystem };
 export { Icon };
 
 // Config
-export { HarProvider, useTheme };
+export {
+  HarProvider,
+  LoadingProvider,
+  NotificationProvider,
+  useConfirm,
+  useLoading,
+  useNotification,
+  useTheme,
+};

@@ -108,7 +108,9 @@ export default Xyz;
 
 - **Dokunma alanı:** Yüksekliği 44'ün altındaki kontroller `hitSlop` ile 44'e tamamlanır; görünen ölçü değişmez.
 - **Metin:** Düz metin yalnız `<Text>` içinde durabilir. Çocuk alan bileşen, metin ve sayı çocukları kendisi `<Text>` ile sarar.
-- **Overlay'ler:** Android geri tuşu, dışarı dokunma ve ekran okuyucu odağı zorunludur.
+- **Overlay'ler:** Android geri tuşu, dışarı dokunma ve ekran okuyucu odağı zorunludur. Pencereler `shared/overlay` içindeki `Overlay`, tetikleyiciye tutunan paneller `Anchored` ile yazılır; `Modal` doğrudan kullanılmaz.
+- **Katmanlar:** iOS aynı anda iki kardeş `Modal` açamaz. Bildirim, onay ve yükleme katmanları bu yüzden en üstteki açık pencerenin içinde çizilir (`LayerSlot`).
+- **Kaydırma hareketi:** `useSwipe` kullanılır; `react-native-gesture-handler` bağımlılığı eklenmez.
 - **Hareket:** Önce Reanimated'ın CSS geçişleri denenir; paket `tsc` ile derlendiği için worklet yalnız gerçekten gerekiyorsa yazılır.
 - **Import:** Yalnız `react-native` kök girişinden import edilir; `react-native/Libraries/...` kullanılmaz.
 - **Bağımlılık:** Yerel kod içeren paketler peer dependency olur ve ancak bir bileşen gerçekten kullandığında eklenir.

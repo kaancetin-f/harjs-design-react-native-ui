@@ -5,7 +5,7 @@ The React Native sibling of [`@harjs/react-ui`](https://github.com/kaancetin-f/h
 ## Installation
 
 ```bash
-npx expo install @harjs/react-native-ui react-native-reanimated react-native-worklets react-native-svg
+npx expo install @harjs/react-native-ui react-native-reanimated react-native-worklets react-native-svg react-native-safe-area-context
 ```
 
 Without Expo, install the same packages with npm, add `react-native-worklets/plugin` as the last plugin in `babel.config.js` and run `pod install`.
@@ -28,6 +28,29 @@ export default function App() {
 
 `HarProvider` follows the device theme. Pass `theme="light"` or `theme="dark"` to fix it.
 
+### Overlays
+
+Notifications, confirmations and the loading screen are opened with hooks. Add their providers inside `HarProvider`:
+
+```tsx
+<HarProvider>
+  <LoadingProvider>
+    <NotificationProvider>
+      <App />
+    </NotificationProvider>
+  </LoadingProvider>
+</HarProvider>
+```
+
+```tsx
+const notification = useNotification();
+const confirm = useConfirm();
+
+if (await confirm.ask({ title: "Delete the project?", status: "delete" })) {
+  notification.success("Project deleted");
+}
+```
+
 ### Fonts
 
 The design uses Inter and JetBrains Mono. Components fall back to the system font until the app loads them and passes their names:
@@ -47,10 +70,10 @@ The design uses Inter and JetBrains Mono. Components fall back to the system fon
 
 ## Components
 
-- **Form:** Button, Button.Group
+- **Form:** Button, Button.Group, Button.Action, Button.Split
 - **Layout:** Box, Row, Column, Flex, Grid
 - **Data display:** Accordion, Avatar, Badge, Card, Chip, Divider, Empty State, Paper, Tabs, Timeline, Typography
-- **Feedback:** Alert, Progress, Skeleton, Spinner
+- **Feedback:** Alert, Drawer, Loading, Modal, Notification, Popover, Popup Confirm, Progress, Skeleton, Spinner, Toggle Tip
 - **Charts:** Pie
 - **Icons:** Icon
 
