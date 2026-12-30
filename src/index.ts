@@ -3,6 +3,12 @@ import Pie from "./components/charts/pie";
 
 // Form Elements
 import Button from "./components/form/button";
+import Checkbox from "./components/form/checkbox";
+import Radio from "./components/form/radio";
+import Rating from "./components/form/rating";
+import SegmentedControl from "./components/form/segmented-control";
+import Slider from "./components/form/slider";
+import Switch from "./components/form/switch";
 
 // Data Display
 import Accordion from "./components/data-display/accordion";
@@ -42,7 +48,7 @@ import { useConfirm, useLoading, useNotification, useTheme } from "./libs/core/a
 export { Pie };
 
 // Form Elements
-export { Button };
+export { Button, Checkbox, Radio, Rating, SegmentedControl, Slider, Switch };
 
 // Data Display
 export {

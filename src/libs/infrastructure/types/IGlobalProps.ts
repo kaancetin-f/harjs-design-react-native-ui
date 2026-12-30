@@ -128,3 +128,24 @@ export interface IFontWeightProps {
    */
   fontWeight?: FontWeight;
 }
+
+export interface IValidationProps {
+  /**
+   * Error message of the field. The field takes the error color while a text is given.
+   *
+   * @example
+   * ```jsx
+   * <Component validation={{ text: "This field is required." }} />
+   * ```
+   */
+  validation?: { text?: string };
+}
+
+export interface IDisabledProps {
+  /**
+   * If `true`, the component does not respond to touches and is drawn faded.
+   *
+   * @default false
+   */
+  disabled?: boolean;
+}
