@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import { Platform } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import type { SvgProps } from "react-native-svg";
 import { GraphicContext } from "../../libs/core/application/contexts/Graphic";
@@ -14,6 +15,12 @@ export type IconProps = {
   color?: string;
 } & Omit<SvgProps, "children" | "color" | "width" | "height" | "viewBox">;
 
+// SVG kökü aria-hidden'ı cihazda, cihaz niteliklerini de web'de tanımaz
+const HIDDEN =
+  Platform.OS === "web"
+    ? { "aria-hidden": true }
+    : ({ accessibilityElementsHidden: true, importantForAccessibility: "no-hide-descendants" } as const);
+
 const Icon: React.FC<IconProps> = ({ icon, size, color, ...attributes }) => {
   // hooks
   const theme = useTheme();
@@ -27,8 +34,7 @@ const Icon: React.FC<IconProps> = ({ icon, size, color, ...attributes }) => {
 
   return (
     <Svg
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      {...HIDDEN}
       {...attributes}
       viewBox="0 0 256 256"
       width={resolvedSize}

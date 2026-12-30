@@ -22,8 +22,7 @@ const Spinner: React.FC<IProps> = ({ size = "md", status = "primary", label = "L
       accessibilityLabel={decorative ? undefined : label}
       accessibilityState={decorative ? undefined : { busy: true }}
       accessibilityLiveRegion={decorative ? undefined : "polite"}
-      accessibilityElementsHidden={decorative}
-      importantForAccessibility={decorative ? "no-hide-descendants" : undefined}
+      aria-hidden={decorative || undefined}
       {...attributes}
       style={_spinnerStyle}
     >
