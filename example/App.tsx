@@ -6,6 +6,7 @@ import Basics from "./sections/Basics";
 import Display from "./sections/Display";
 import Feedback from "./sections/Feedback";
 import Form from "./sections/Form";
+import Inputs from "./sections/Inputs";
 import Layout from "./sections/Layout";
 import Overlays from "./sections/Overlays";
 
@@ -16,6 +17,7 @@ const TABS = [
   { title: "Feedback", content: <Feedback /> },
   { title: "Overlays", content: <Overlays /> },
   { title: "Form", content: <Form /> },
+  { title: "Inputs", content: <Inputs /> },
 ];
 
 export default function App() {

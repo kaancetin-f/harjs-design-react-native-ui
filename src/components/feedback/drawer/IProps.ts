@@ -1,10 +1,10 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
-import type { BorderRadiuses, DrawerPlacement, DrawerSizes, TabProps } from "../../../libs/infrastructure/types";
+import type { BorderRadiuses, DrawerPlacement, DrawerSizes, TabProps, ValidationProps } from "../../../libs/infrastructure/types";
 import type { IChildrenProps } from "../../../libs/infrastructure/types/IGlobalProps";
 import type ITabsProps from "../../data-display/tabs/IProps";
 
-interface IProps extends IChildrenProps, Omit<ViewProps, "children" | "style"> {
+interface IProps<T extends object = object> extends IChildrenProps, Omit<ViewProps, "children" | "style"> {
   open: {
     get: boolean;
     set: Dispatch<SetStateAction<boolean>>;
@@ -26,6 +26,11 @@ interface IProps extends IChildrenProps, Omit<ViewProps, "children" | "style"> {
   /** Ignores the Android back button. */
   disableCloseOnBack?: boolean;
   disableCloseOnSwipe?: boolean;
+  /**
+   * Checks the form when the drawer closes and keeps it open while a rule fails. The content gets the messages
+   * in its `errors` prop. With tabs, `step` of a rule is the number of its tab.
+   */
+  validation?: { data: T; rules: ValidationProps<T>[] };
   config?: {
     /** @default "tr" */
     locale?: Intl.LocalesArgument;

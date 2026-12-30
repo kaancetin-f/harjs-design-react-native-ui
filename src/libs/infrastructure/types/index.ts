@@ -157,3 +157,34 @@ export type Icons =
   | "TextHTwo"
   | "TextHThree"
   | "Quotes";
+
+/** An option of Select and Input.Phone. */
+export type Option = { value: string | number | null; text: string };
+
+/** Reason a tag was not accepted by `Input.Tags`. */
+export type InputTagRejectReason = "max" | "duplicate" | "invalid";
+export type InputTagRejection = { value: string; reason: InputTagRejectReason };
+
+export type ValidationShape = {
+  type: "required" | "minimum" | "maximum" | "email" | "phone" | "iban" | "account-number";
+  value?: string | number;
+  /** `{0}` is replaced with `value`. */
+  message: string;
+};
+
+/** A rule set of `useValidation`. */
+export interface ValidationProps<T> {
+  /** Field of the data the rules apply to. */
+  key: keyof T;
+  /** Path inside the field when it holds an object, such as `address.city`. */
+  subkey?: string;
+  /** Step of a multi-step form the field belongs to. */
+  step?: number;
+  /** Rules, checked in order. The first one that fails gives the message. */
+  shape?: ValidationShape[];
+  /** Custom rule: the first message of `shape` is shown when it returns `true`. */
+  where?: (param: T) => boolean;
+}
+
+/** Error messages by field name. */
+export type Errors<TData> = Partial<{ [key in keyof TData]: string }>;
