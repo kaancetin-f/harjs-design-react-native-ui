@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 export type { CodeToken, CodeTokenKind, Highlighter } from "../../../components/data-display/typography/code/highlight";
 export type { FontConfig, FontMap, Theme, ThemeMode, ThemePreference } from "../../core/application/contexts/theme";
@@ -25,6 +25,7 @@ export type PaletteHue = "blue" | "purple" | "pink" | "orange" | "yellow" | "gre
 export type Color = "primary" | "red" | "gray" | "white" | PaletteHue;
 
 export type ParagraphColors = Color | GrayColorScale;
+export type CardColors = Color | GrayColorScale;
 
 export type Border = { radius: BorderRadiuses };
 export type BorderRadiuses = "0" | "2" | "4" | "6" | "8" | "12" | "16" | "20" | "40" | "full";
@@ -34,6 +35,16 @@ export type Sizes = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 export type FontWeight = "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "900";
 
 export type Icon = { element: ReactElement; position?: "start" | "end" };
+
+export interface TabProps {
+  title: string;
+  content: ReactNode;
+  icon?: Icon;
+  disabled?: boolean;
+  config?: { canBeClosed?: boolean };
+}
+
+export type PieChartDataType = { text: string; value: number };
 
 export type Icons =
   | "Add"

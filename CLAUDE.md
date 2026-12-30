@@ -99,6 +99,7 @@ export default Xyz;
 
 - **Ham değer yazılmaz.** Ölçü, renk ve kalınlıkların hepsi token'dan gelir. `npm run lint:styles` bunu denetler. `flex`, `opacity`, `aspectRatio` gibi birimsiz değerler ve `0` serbesttir.
 - Temaya bağlı stil `createStyles((theme) => ({ ... }))` ile yazılır; dönen hook aynı tema için stili bir kez hesaplar. İçinde `viewStyles` ve `textStyles` kullanılır. `StyleSheet.create` doğrudan kullanılmaz, çünkü çıkarılan tipiyle `.d.ts` üretilemez.
+- Bir rengin ya da durumun tonları `useTones()` ile, Figma metin stilleri `type(theme, "body-md", "strong")` ile alınır. Tekrar eden parçalar `shared/` altındadır: `TextContent` (metin çocukları `<Text>` ile sarar), `Collapse` (yüksekliği açıp kapatır), `Line` (düz, kesikli, noktalı çizgi), `SlideIndicator` (seçili öğeye kayan gösterge).
 - Temadan bağımsız ölçü çizelgeleri (`BUTTON_SIZE`) `styles.ts` içinde sabit olarak durur.
 - Yalnız docs'taki Colors sayfasında yer alan renkler kullanılır: primitive palet ve Figma semantic token'ları. Kütüphane kendi renk adını üretmez.
 - `src/assets/tokens/` altındaki `primitives`, `semantic`, `typography` ve `effects` elle düzenlenmez. `tokens.json` React paketindekinin kopyasıdır; değişince ikisi birlikte güncellenir. `scale.ts` React paketindeki `scale.css` karşılığıdır.
@@ -116,7 +117,7 @@ export default Xyz;
 ## 6. Public API ve docs
 
 - Yeni bileşen `src/index.ts` içine import ve `export { ... }` olarak, doğru kategori başlığı altına eklenir. Yeni dışa açık tip `libs/infrastructure/types` altından export edilir.
-- Örnek uygulamaya (`example/App.tsx`) bileşenin varyantlarını gösteren bir bölüm eklenir.
+- Örnek uygulamaya (`example/sections/`) bileşenin varyantlarını gösteren bir bölüm eklenir.
 - Paket sürümü yayın öncesi yükseltilir. Yayından sonra [harjs-docs](https://github.com/kaancetin-f/harjs-docs) reposunda docs PR'ı açılır.
 
 ## 7. Yeni bileşen kontrol listesi

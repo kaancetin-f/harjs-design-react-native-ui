@@ -1,4 +1,10 @@
-import Button from "./Button";
+import ButtonBase from "./Button";
+import ButtonGroup from "./group";
 
-// Button.Group 1. dalgada, Button.Action ve Button.Split 2. dalgada eklenecek
+type ButtonComponent = typeof ButtonBase & { Group: typeof ButtonGroup };
+
+// Button.Action ve Button.Split 2. dalgada eklenecek
+const Button = ButtonBase as ButtonComponent;
+Button.Group = ButtonGroup;
+
 export default Button;

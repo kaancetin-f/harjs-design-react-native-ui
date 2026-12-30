@@ -3,7 +3,7 @@ const LENGTH =
   /\b((?:min|max)?(?:[wW]idth|[hH]eight)|(?:margin|padding)\w*|(?:row|column)?[gG]ap|top|right|bottom|left|start|end|inset\w*|border\w*(?:Width|Radius)|fontSize|lineHeight|letterSpacing|strokeWidth|elevation)\s*:\s*-?(?!0\b(?!\.))\d/;
 const FONT_WEIGHT = /\bfontWeight\s*:\s*["'\d]/;
 const COLOR = /["'`](?:#[0-9a-fA-F]{3,8}|(?:rgb|hsl)a?\()/;
-const NAMED_COLOR = /\b(?:color|\w+Color|fill|stroke)\s*:\s*["'](?!transparent|none)[a-z]+["']/;
+const NAMED_COLOR = /\b(?:color|\w+Color|fill|stroke)\s*:\s*["'](?!transparent|none|primary)[a-z]+["']/;
 
 const RULES = [LENGTH, FONT_WEIGHT, COLOR, NAMED_COLOR];
 
