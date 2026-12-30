@@ -72,12 +72,13 @@ The design uses Inter and JetBrains Mono. Components fall back to the system fon
 
 - **Form:** Button, Button.Group, Button.Action, Button.Split, Checkbox, Date Picker, Input (Decimal, FormattedDecimal, Phone, Pin, Tags, Textarea), Radio, Rating, Search Field, Segmented Control, Select, Slider, Switch, Upload
 - **Layout:** Box, Row, Column, Flex, Grid
-- **Data display:** Accordion, Avatar, Badge, Card, Chip, Divider, Empty State, Paper, Tabs, Timeline, Typography
+- **Data display:** Accordion, Avatar, Badge, Calendar, Card, Chip, Divider, Empty State, Paper, Table, Tabs, Timeline, Tree View, Typography
 - **Feedback:** Alert, Drawer, Loading, Modal, Notification, Popover, Popup Confirm, Progress, Skeleton, Spinner, Toggle Tip
+- **Navigation:** Pagination, Steps, Wizard
 - **Charts:** Pie
 - **Icons:** Icon
 
-The rest follow in waves.
+Layout, Menu, Breadcrumb, Tooltip, Splitter, Transfer List, Diagram, Gantt, Text Editor, Drag & Drop, Kanban Board and Tour of `@harjs/react-ui` are made for a mouse and a wide screen, so they are not in this package.
 
 ## Example app
 

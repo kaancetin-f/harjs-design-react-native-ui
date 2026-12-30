@@ -49,7 +49,7 @@ const useStyles = createStyles((theme) => ({
     scroll: { flexShrink: 1, flexGrow: 0 },
     content: { paddingHorizontal: space[20], paddingBottom: space[20] },
     untitled: { paddingTop: space[20] },
-    free: { flexShrink: 1 },
+    free: { flexGrow: 1, flexShrink: 1 },
   }),
   ...textStyles({
     title: { ...type(theme, "subtitle-md"), flex: 1, color: theme.color.textPrimary },

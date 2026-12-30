@@ -279,3 +279,35 @@ export type FileCategory =
   | "xml"
   | "binary"
   | "other";
+
+/** A step of Steps and Wizard. */
+export interface StepProps {
+  key: string;
+  title: string;
+  description?: string;
+  content: ReactNode;
+  icon?: Icons;
+}
+
+/** Views of Calendar. */
+export type CalendarView = "Day" | "Week" | "Month" | "Year";
+
+/** A column of Table. */
+export interface TableColumnProps<T> {
+  title?: string;
+  /** Field of the column; `nestedKey` reads a field inside an object. */
+  key?: keyof T | { field: keyof T; nestedKey: string };
+  /** Custom content of the cell. */
+  render?: (item: T) => ReactNode;
+  /** @default true */
+  isShow?: boolean;
+  config?: {
+    /** Columns without a width are at least 150 wide and share the free space. */
+    width?: number;
+    alignContent?: "left" | "center" | "right";
+    /** `nowrap` cuts the text at the end of the first line. @default "wrap" */
+    textWrap?: "wrap" | "nowrap";
+    /** `false` turns off the sorting of this column. */
+    isProperties?: boolean;
+  };
+}
