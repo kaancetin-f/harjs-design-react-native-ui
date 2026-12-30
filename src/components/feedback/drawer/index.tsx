@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { Animated as NativeAnimated, ScrollView, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
@@ -6,8 +7,10 @@ import type IProps from "./IProps";
 import { radius, space } from "../../../assets/tokens/primitives";
 import { iconSize } from "../../../assets/tokens/scale";
 import useLocale from "../../../libs/core/application/hooks/useLocale";
+import useValidation from "../../../libs/core/application/hooks/useValidation";
 import DrawerEN from "../../../libs/core/application/locales/drawer/en";
 import DrawerTR from "../../../libs/core/application/locales/drawer/tr";
+import injectErrors from "../../../libs/infrastructure/shared/injectErrors";
 import Overlay from "../../../libs/infrastructure/shared/overlay";
 import TextContent, { hasContent } from "../../../libs/infrastructure/shared/TextContent";
 import useSwipe from "../../../libs/infrastructure/shared/useSwipe";
@@ -30,7 +33,9 @@ const INSIDE = {
   bottom: { transform: [{ translateY: "0%" }] },
 } as const;
 
-const Drawer: React.FC<IProps> = ({
+const NO_RULES: never[] = [];
+
+const Drawer = <T extends object>({
   children,
   open,
   title,
@@ -44,10 +49,11 @@ const Drawer: React.FC<IProps> = ({
   disableCloseOnBackdrop,
   disableCloseOnBack,
   disableCloseOnSwipe,
+  validation,
   config,
   style,
   ...attributes
-}) => {
+}: IProps<T>) => {
   // states
   const [uncontrolledTab, setUncontrolledTab] = useState(config?.tabs?.defaultActiveTab ?? 0);
 
@@ -56,10 +62,29 @@ const Drawer: React.FC<IProps> = ({
   const currentTab = clampIndex(activeTab ?? uncontrolledTab, panels.length);
   const bottom = placement === "bottom";
 
+  // hooks
+  const { errors, onSubmit, setSubmit } = useValidation<T>(
+    validation?.data ?? ({} as T),
+    validation?.rules ?? NO_RULES,
+    validation?.rules.some((rule) => rule.step) ? currentTab + 1 : undefined,
+  );
+
   // methods
-  const close = () => {
+  const finish = () => {
     onClose?.(currentTab);
     open.set(false);
+    setSubmit(false);
+  };
+
+  const close = () => {
+    if (!validation) finish();
+    else {
+      onSubmit((valid) => {
+        if (valid) finish();
+        // Çekilen panel, form geçersizse yerine döner
+        else swipe.reset();
+      });
+    }
   };
 
   const selectTab = (index: number) => {
@@ -85,6 +110,7 @@ const Drawer: React.FC<IProps> = ({
   }, [open.get]);
 
   // variables
+  const withErrors = (node: ReactNode) => (validation ? injectErrors(node, errors) : node);
   const closeButton = (
     <Button
       variant="borderless"
@@ -98,9 +124,12 @@ const Drawer: React.FC<IProps> = ({
   );
   const content =
     panels.length > 1 ? (
-      <Tabs {...config?.tabs} tabs={panels} activeTab={currentTab} onChange={selectTab} />
+      <Tabs
+        {...config?.tabs}
+        tabs={panels.map((panel) => ({ ...panel, content: withErrors(panel.content) }))}
+        activeTab={currentTab} onChange={selectTab} />
     ) : (
-      <TextContent style={styles.text}>{panels[0]?.content}</TextContent>
+      <TextContent style={styles.text}>{withErrors(panels[0]?.content)}</TextContent>
     );
 
   return (
