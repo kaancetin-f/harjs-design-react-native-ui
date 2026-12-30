@@ -1,0 +1,69 @@
+import React, { useState } from "react";
+import { Text } from "react-native";
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { NotificationProvider } from "../../../libs/core/application/contexts";
+import { useConfirm, useNotification } from "../../../libs/core/application/hooks";
+import { settle } from "../../../libs/infrastructure/shared/overlay/testing";
+import Button from "../../form/button";
+import Modal from "../modal";
+
+const Example = ({ onAnswer }: { onAnswer?: (value: boolean) => void }) => {
+  const [open, setOpen] = useState(false);
+  const notification = useNotification();
+  const confirm = useConfirm();
+
+  return (
+    <>
+      <Button onPress={() => setOpen(true)}>Aç</Button>
+      <Button onPress={() => notification.success("Kaydedildi", { duration: 600 })}>Bildir</Button>
+      <Button onPress={() => notification.success("Kalıcı", { duration: 0 })}>Tut</Button>
+      <Modal open={{ get: open, set: setOpen }}>
+        <Text>Pencere</Text>
+        <Button
+          onPress={() => {
+            void confirm.ask({ title: "Silinsin mi?", status: "delete", confirmText: "Sil" }).then(onAnswer);
+          }}
+        >
+          Sor
+        </Button>
+      </Modal>
+    </>
+  );
+};
+
+const show = (props = {}) =>
+  render(
+    <NotificationProvider>
+      <Example {...props} />
+    </NotificationProvider>,
+  );
+
+test("bildirim süresi dolunca ya da kapatılınca kalkar", async () => {
+  await show();
+  await fireEvent.press(screen.getByRole("button", { name: "Bildir" }));
+  expect(screen.getByText("Kaydedildi")).toBeTruthy();
+  await settle(750);
+  expect(screen.queryByText("Kaydedildi")).toBeNull();
+
+  await fireEvent.press(screen.getByRole("button", { name: "Tut" }));
+  await fireEvent.press(screen.getByRole("button", { name: "Kapat" }));
+  expect(screen.queryByText("Kalıcı")).toBeNull();
+});
+
+test("açık pencerenin içinden sorulan soru cevabı döner", async () => {
+  const onAnswer = jest.fn();
+  await show({ onAnswer });
+  await fireEvent.press(screen.getByRole("button", { name: "Aç" }));
+  await settle();
+  await fireEvent.press(screen.getByRole("button", { name: "Sor" }));
+  await settle();
+  await fireEvent.press(screen.getByRole("button", { name: "Sil" }));
+  await act(async () => undefined);
+  expect(onAnswer).toHaveBeenCalledWith(true);
+});
+
+test("provider yoksa anlaşılır hata verir", async () => {
+  const spy = jest.spyOn(console, "error").mockImplementation(() => undefined);
+  await expect(render(<Example />)).rejects.toThrow("NotificationProvider");
+  spy.mockRestore();
+});

@@ -1,4 +1,4 @@
-import { Button, HarProvider, Tabs, Typography, useTheme } from "@harjs/react-native-ui";
+import { Button, HarProvider, LoadingProvider, NotificationProvider, Tabs, Typography, useTheme } from "@harjs/react-native-ui";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
@@ -6,12 +6,14 @@ import Basics from "./sections/Basics";
 import Display from "./sections/Display";
 import Feedback from "./sections/Feedback";
 import Layout from "./sections/Layout";
+import Overlays from "./sections/Overlays";
 
 const TABS = [
   { title: "Basics", content: <Basics /> },
   { title: "Layout", content: <Layout /> },
   { title: "Display", content: <Display /> },
   { title: "Feedback", content: <Feedback /> },
+  { title: "Overlays", content: <Overlays /> },
 ];
 
 export default function App() {
@@ -19,7 +21,11 @@ export default function App() {
 
   return (
     <HarProvider theme={dark ? "dark" : "light"}>
-      <Showcase dark={dark} onToggle={() => setDark((value) => !value)} />
+      <LoadingProvider>
+        <NotificationProvider locale="en">
+          <Showcase dark={dark} onToggle={() => setDark((value) => !value)} />
+        </NotificationProvider>
+      </LoadingProvider>
     </HarProvider>
   );
 }

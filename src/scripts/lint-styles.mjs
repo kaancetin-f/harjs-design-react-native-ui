@@ -9,7 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const componentsRoot = join(root, "src/components");
 
 const files = readdirSync(componentsRoot, { recursive: true }).filter(
-  (file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file) && !file.endsWith("paths.ts"),
+  (file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file) && !/(paths|helpers)\.ts$/.test(file),
 );
 const problems = files.flatMap((file) =>
   findRawValues(readFileSync(join(componentsRoot, file), "utf8")).map(

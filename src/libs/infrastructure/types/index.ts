@@ -32,6 +32,9 @@ export type BorderRadiuses = "0" | "2" | "4" | "6" | "8" | "12" | "16" | "20" | 
 
 export type Sizes = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 
+export type DrawerSizes = Sizes | "3xl" | "4xl" | "5xl" | "6xl" | "full";
+export type DrawerPlacement = "left" | "right" | "bottom";
+
 export type FontWeight = "100" | "200" | "300" | "400" | "500" | "600" | "700" | "800" | "900";
 
 export type Icon = { element: ReactElement; position?: "start" | "end" };
