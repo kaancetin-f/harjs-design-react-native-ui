@@ -5,6 +5,7 @@ import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import Basics from "./sections/Basics";
 import Display from "./sections/Display";
 import Feedback from "./sections/Feedback";
+import Form from "./sections/Form";
 import Layout from "./sections/Layout";
 import Overlays from "./sections/Overlays";
 
@@ -14,6 +15,7 @@ const TABS = [
   { title: "Display", content: <Display /> },
   { title: "Feedback", content: <Feedback /> },
   { title: "Overlays", content: <Overlays /> },
+  { title: "Form", content: <Form /> },
 ];
 
 export default function App() {

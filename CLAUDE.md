@@ -107,6 +107,8 @@ export default Xyz;
 ## 5. Davranış
 
 - **Dokunma alanı:** Yüksekliği 44'ün altındaki kontroller `hitSlop` ile 44'e tamamlanır; görünen ölçü değişmez.
+- **Form:** `onChange` olay değil değer verir. Controlled/uncontrolled ayrımı `useControlled` ile, hata metni `ValidationText` ile yazılır. Seçim gruplarının ortak ayarları öğelere context ile geçer; çocuklar kopyalanmaz (`cloneElement`).
+- **Sürükleme:** Kaydırılabilir sayfada duran kontroller değeri dokunur dokunmaz değiştirmez; parmak kalkınca ya da hareket kontrolün yönünde başlayınca değiştirir.
 - **Metin:** Düz metin yalnız `<Text>` içinde durabilir. Çocuk alan bileşen, metin ve sayı çocukları kendisi `<Text>` ile sarar.
 - **Overlay'ler:** Android geri tuşu, dışarı dokunma ve ekran okuyucu odağı zorunludur. Pencereler `shared/overlay` içindeki `Overlay`, tetikleyiciye tutunan paneller `Anchored` ile yazılır; `Modal` doğrudan kullanılmaz.
 - **Katmanlar:** iOS aynı anda iki kardeş `Modal` açamaz. Bildirim, onay ve yükleme katmanları bu yüzden en üstteki açık pencerenin içinde çizilir (`LayerSlot`).
