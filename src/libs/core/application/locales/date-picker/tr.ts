@@ -1,0 +1,55 @@
+import type IDatePickerLocale from "./IDatePickerLocale";
+
+const DatePickerTR: IDatePickerLocale = {
+  "DatePicker.Mon": "Pzt",
+  "DatePicker.Tue": "Sal",
+  "DatePicker.Wed": "Çar",
+  "DatePicker.Thu": "Per",
+  "DatePicker.Fri": "Cum",
+  "DatePicker.Sat": "Cmt",
+  "DatePicker.Sun": "Paz",
+
+  "DatePicker.January": "Ocak",
+  "DatePicker.February": "Şubat",
+  "DatePicker.March": "Mart",
+  "DatePicker.April": "Nisan",
+  "DatePicker.May": "Mayıs",
+  "DatePicker.June": "Haziran",
+  "DatePicker.July": "Temmuz",
+  "DatePicker.August": "Ağustos",
+  "DatePicker.September": "Eylül",
+  "DatePicker.October": "Ekim",
+  "DatePicker.November": "Kasım",
+  "DatePicker.December": "Aralık",
+
+  "DatePicker.PrevYear": "Önceki yıl",
+  "DatePicker.PrevMonth": "Önceki ay",
+  "DatePicker.NextMonth": "Sonraki ay",
+  "DatePicker.NextYear": "Sonraki yıl",
+
+  "DatePicker.Shortcuts.Today": "Bugün",
+  "DatePicker.Shortcuts.Yesterday": "Dün",
+  "DatePicker.Shortcuts.Last7Days": "Son 7 Gün",
+  "DatePicker.Shortcuts.Last30Days": "Son 30 Gün",
+  "DatePicker.Shortcuts.ThisWeek": "Bu Hafta",
+  "DatePicker.Shortcuts.ThisMonth": "Bu Ay",
+  "DatePicker.Shortcuts.LastMonth": "Geçen Ay",
+  "DatePicker.Shortcuts.ThisYear": "Bu Yıl",
+
+  "DatePicker.Button.Okay": "Tamam",
+  "DatePicker.Button.Clear": "Temizle",
+  "DatePicker.Button.Now": "Şimdi",
+  "DatePicker.Date": "Tarih",
+  "DatePicker.Time": "Saat",
+  "DatePicker.Hours": "Saat",
+  "DatePicker.Minutes": "Dakika",
+  "DatePicker.Start": "Başlangıç",
+  "DatePicker.End": "Bitiş",
+  "DatePicker.SelectYear": "Yıl seç",
+  "DatePicker.PrevYears": "Önceki yıllar",
+  "DatePicker.NextYears": "Sonraki yıllar",
+  "DatePicker.Placeholder.Date": "gg.aa.yyyy",
+  "DatePicker.Placeholder.Time": "ss:dd",
+};
+
+export default DatePickerTR;

@@ -5,7 +5,7 @@ The React Native sibling of [`@harjs/react-ui`](https://github.com/kaancetin-f/h
 ## Installation
 
 ```bash
-npx expo install @harjs/react-native-ui react-native-reanimated react-native-worklets react-native-svg
+npx expo install @harjs/react-native-ui react-native-reanimated react-native-worklets react-native-svg react-native-safe-area-context
 ```
 
 Without Expo, install the same packages with npm, add `react-native-worklets/plugin` as the last plugin in `babel.config.js` and run `pod install`.
@@ -28,6 +28,29 @@ export default function App() {
 
 `HarProvider` follows the device theme. Pass `theme="light"` or `theme="dark"` to fix it.
 
+### Overlays
+
+Notifications, confirmations and the loading screen are opened with hooks. Add their providers inside `HarProvider`:
+
+```tsx
+<HarProvider>
+  <LoadingProvider>
+    <NotificationProvider>
+      <App />
+    </NotificationProvider>
+  </LoadingProvider>
+</HarProvider>
+```
+
+```tsx
+const notification = useNotification();
+const confirm = useConfirm();
+
+if (await confirm.ask({ title: "Delete the project?", status: "delete" })) {
+  notification.success("Project deleted");
+}
+```
+
 ### Fonts
 
 The design uses Inter and JetBrains Mono. Components fall back to the system font until the app loads them and passes their names:
@@ -47,7 +70,15 @@ The design uses Inter and JetBrains Mono. Components fall back to the system fon
 
 ## Components
 
-Button, Typography, Spinner and Icon. The rest follow in waves.
+- **Form:** Button, Button.Group, Button.Action, Button.Split, Checkbox, Date Picker, Input (Decimal, FormattedDecimal, Phone, Pin, Tags, Textarea), Radio, Rating, Search Field, Segmented Control, Select, Slider, Switch, Upload
+- **Layout:** Box, Row, Column, Flex, Grid
+- **Data display:** Accordion, Avatar, Badge, Calendar, Card, Chip, Divider, Empty State, Paper, Table, Tabs, Timeline, Tree View, Typography
+- **Feedback:** Alert, Drawer, Loading, Modal, Notification, Popover, Popup Confirm, Progress, Skeleton, Spinner, Toggle Tip
+- **Navigation:** Pagination, Steps, Wizard
+- **Charts:** Pie
+- **Icons:** Icon
+
+Layout, Menu, Breadcrumb, Tooltip, Splitter, Transfer List, Diagram, Gantt, Text Editor, Drag & Drop, Kanban Board and Tour of `@harjs/react-ui` are made for a mouse and a wide screen, so they are not in this package.
 
 ## Example app
 

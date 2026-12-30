@@ -1,0 +1,55 @@
+import type IDatePickerLocale from "./IDatePickerLocale";
+
+const DatePickerEN: IDatePickerLocale = {
+  "DatePicker.Mon": "Mon",
+  "DatePicker.Tue": "Tue",
+  "DatePicker.Wed": "Wed",
+  "DatePicker.Thu": "Thu",
+  "DatePicker.Fri": "Fri",
+  "DatePicker.Sat": "Sat",
+  "DatePicker.Sun": "Sun",
+
+  "DatePicker.January": "January",
+  "DatePicker.February": "February",
+  "DatePicker.March": "March",
+  "DatePicker.April": "April",
+  "DatePicker.May": "May",
+  "DatePicker.June": "June",
+  "DatePicker.July": "July",
+  "DatePicker.August": "August",
+  "DatePicker.September": "September",
+  "DatePicker.October": "October",
+  "DatePicker.November": "November",
+  "DatePicker.December": "December",
+
+  "DatePicker.PrevYear": "Previous year",
+  "DatePicker.PrevMonth": "Previous month",
+  "DatePicker.NextMonth": "Next month",
+  "DatePicker.NextYear": "Next year",
+
+  "DatePicker.Shortcuts.Today": "Today",
+  "DatePicker.Shortcuts.Yesterday": "Yesterday",
+  "DatePicker.Shortcuts.Last7Days": "Last 7 Days",
+  "DatePicker.Shortcuts.Last30Days": "Last 30 Days",
+  "DatePicker.Shortcuts.ThisWeek": "This Week",
+  "DatePicker.Shortcuts.ThisMonth": "This Month",
+  "DatePicker.Shortcuts.LastMonth": "Last Month",
+  "DatePicker.Shortcuts.ThisYear": "This Year",
+
+  "DatePicker.Button.Okay": "Okay",
+  "DatePicker.Button.Clear": "Clear",
+  "DatePicker.Button.Now": "Now",
+  "DatePicker.Date": "Date",
+  "DatePicker.Time": "Time",
+  "DatePicker.Hours": "Hours",
+  "DatePicker.Minutes": "Minutes",
+  "DatePicker.Start": "Start",
+  "DatePicker.End": "End",
+  "DatePicker.SelectYear": "Select year",
+  "DatePicker.PrevYears": "Previous years",
+  "DatePicker.NextYears": "Next years",
+  "DatePicker.Placeholder.Date": "dd.mm.yyyy",
+  "DatePicker.Placeholder.Time": "hh:mm",
+};
+
+export default DatePickerEN;
