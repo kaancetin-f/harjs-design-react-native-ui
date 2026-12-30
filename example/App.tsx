@@ -3,11 +3,13 @@ import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import Basics from "./sections/Basics";
+import Data from "./sections/Data";
 import Display from "./sections/Display";
 import Feedback from "./sections/Feedback";
 import Form from "./sections/Form";
 import Inputs from "./sections/Inputs";
 import Layout from "./sections/Layout";
+import Navigation from "./sections/Navigation";
 import Pickers from "./sections/Pickers";
 import Overlays from "./sections/Overlays";
 
@@ -20,6 +22,8 @@ const TABS = [
   { title: "Form", content: <Form /> },
   { title: "Inputs", content: <Inputs /> },
   { title: "Pickers", content: <Pickers /> },
+  { title: "Navigation", content: <Navigation /> },
+  { title: "Data", content: <Data /> },
 ];
 
 export default function App() {
