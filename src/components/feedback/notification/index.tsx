@@ -16,7 +16,7 @@ const List: React.FC<IProps> = ({ items, direction, onClose, onPause, config }) 
   // states
   const [expanded, setExpanded] = useState(false);
   const [touched, setTouched] = useState(false);
-  const [frontHeight, setFrontHeight] = useState(0);
+  const [heights, setHeights] = useState<Record<string, number>>({});
 
   // hooks
   const styles = useStyles();
@@ -27,12 +27,19 @@ const List: React.FC<IProps> = ({ items, direction, onClose, onPause, config }) 
   // variables
   const edge = direction.startsWith("top") ? "top" : "bottom";
   const crowded = isStacked(items.length);
+  // Yığın dağılınca bir sonraki yığın kapalı başlar
+  if (expanded && !crowded) setExpanded(false);
   const stacked = crowded && !expanded;
+  const frontHeight = heights[items[items.length - 1]?.id ?? ""] ?? 0;
   const paused = touched || (crowded && expanded);
   // En yeni bildirim kenara en yakın duran değil, listenin sonundakidir; altta liste ters dizilir
   const listStyle: ViewStyle = { flexDirection: edge === "top" ? "column" : "column-reverse" };
   const width = Math.min(WIDTH, window.width - 2 * space[16]);
   const wide = window.width > WIDTH + 2 * space[24];
+
+  // methods
+  const handleHeight = (id: string, height: number) =>
+    setHeights((current) => (current[id] === height ? current : { ...current, [id]: height }));
 
   // useEffects
   // Dokunurken ve yığın açıkken süreler durur
@@ -48,6 +55,7 @@ const List: React.FC<IProps> = ({ items, direction, onClose, onPause, config }) 
       paused={paused}
       closeLabel={t("Notification.Close")}
       onClose={onClose}
+      onHeight={handleHeight}
     />
   ));
 
@@ -81,11 +89,7 @@ const List: React.FC<IProps> = ({ items, direction, onClose, onPause, config }) 
           )}
         </Pressable>
       ) : (
-        <View
-          pointerEvents="box-none"
-          onLayout={({ nativeEvent }) => setFrontHeight(nativeEvent.layout.height / Math.max(items.length, 1))}
-          style={[styles.list, listStyle]}
-        >
+        <View pointerEvents="box-none" style={[styles.list, listStyle]}>
           {children}
         </View>
       )}

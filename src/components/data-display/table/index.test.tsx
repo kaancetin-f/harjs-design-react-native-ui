@@ -96,3 +96,11 @@ test("a pressed row gives its item", async () => {
   await fireEvent.press(screen.getByText("Ada"));
   expect(onRowPress).toHaveBeenCalledWith(data[1]);
 });
+
+test("uygulamanın değiştirdiği sayfa boyu uygulanır", async () => {
+  const table = (perPage: number) => <Table {...props} pagination={{ totalRecords: 3, perPage }} />;
+  const { rerender } = await render(table(1));
+  expect(screen.queryByText("Ada")).toBeNull();
+  await rerender(table(3));
+  expect(screen.getByText("Ada")).toBeTruthy();
+});

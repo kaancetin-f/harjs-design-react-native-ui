@@ -10,6 +10,7 @@ const UploadEN: IUploadLocale = {
 
   "Upload.Error.Type": "This file type is not supported.",
   "Upload.Error.Size": "The file exceeds the size limit.",
+  "Upload.Error.Pick": "The file could not be selected. Please try again.",
 
   "Upload.Files": "{0} files",
   "Upload.NoPreview": "No preview",

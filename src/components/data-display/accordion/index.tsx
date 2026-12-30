@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Pressable, View } from "react-native";
 import type IProps from "./IProps";
+import useCleared from "../../../libs/core/application/hooks/useCleared";
 import Collapse from "../../../libs/infrastructure/shared/Collapse";
 import TextContent from "../../../libs/infrastructure/shared/TextContent";
 import { toggleKey } from "./helpers";
@@ -22,6 +23,7 @@ const Accordion: React.FC<IProps> = ({
 
   // hooks
   const styles = useStyles();
+  useCleared(value, () => setUncontrolled(defaultValue));
 
   // variables
   const open = value ?? uncontrolled;

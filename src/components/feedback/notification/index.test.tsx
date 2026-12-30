@@ -67,3 +67,44 @@ test("provider yoksa anlaşılır hata verir", async () => {
   await expect(render(<Example />)).rejects.toThrow("NotificationProvider");
   spy.mockRestore();
 });
+
+const Push = () => {
+  const notification = useNotification();
+  return (
+    <>
+      <Button
+        onPress={() => {
+          for (let index = 0; index < 6; index += 1) notification.success(`B${index}`, { duration: 0 });
+        }}
+      >
+        Çok
+      </Button>
+      <Button onPress={() => notification.success("Yeni", { duration: 200 })}>Ekle</Button>
+    </>
+  );
+};
+
+const inScroll = (text: string) => {
+  let node = screen.getByText(text).parent;
+  while (node && node.type !== "RCTScrollView") node = node.parent;
+  return node !== null;
+};
+
+test("açık yığına gelen bildirim bekler, dağılıp yeniden oluşan yığın kapalıdır", async () => {
+  await render(
+    <NotificationProvider>
+      <Push />
+    </NotificationProvider>,
+  );
+  await fireEvent.press(screen.getByRole("button", { name: "Çok" }));
+  await fireEvent.press(screen.getByText("B5"));
+  expect(inScroll("B5")).toBe(true);
+  await fireEvent.press(screen.getByRole("button", { name: "Ekle" }));
+  await settle(500);
+  expect(screen.getByText("Yeni")).toBeTruthy();
+
+  await fireEvent.press(screen.getAllByRole("button", { name: "Kapat" })[6]);
+  await fireEvent.press(screen.getAllByRole("button", { name: "Kapat" })[0]);
+  await fireEvent.press(screen.getByRole("button", { name: "Ekle" }));
+  expect(inScroll("Yeni")).toBe(false);
+});

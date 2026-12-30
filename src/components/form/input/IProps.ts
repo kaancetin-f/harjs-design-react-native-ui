@@ -40,7 +40,7 @@ export interface IInputBaseProps
 interface IProps extends IInputBaseProps, IUpperCaseProps {
   /** `Input.Icon`, `Input.AddonBefore` and `Input.AddonAfter`. */
   children?: ReactNode;
-  /** Sets the keyboard, autofill and capitalization. @default "text" */
+  /** Sets the keyboard, autofill and capitalization. `number` takes digits only; use `Input.Decimal` for fractions and negative numbers. @default "text" */
   type?: InputType;
   config?: {
     /** Button that shows the text of a password field. @default true */

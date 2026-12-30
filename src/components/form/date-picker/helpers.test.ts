@@ -4,6 +4,8 @@ import {
   clampToMin,
   getMinTime,
   getShortcut,
+  isShortcutDisabled,
+  snapTime,
   getWeeks,
   parseValue,
   shiftMonth,
@@ -56,4 +58,16 @@ test("kısayollar", () => {
   assert.deepEqual(getShortcut("Yesterday", sunday), { start: day(2026, 1, 28), end: day(2026, 1, 28) });
   assert.deepEqual(getShortcut("LastMonth", sunday), { start: day(2026, 1, 1), end: day(2026, 1, 28) });
   assert.deepEqual(getShortcut("Last7Days", sunday).start, day(2026, 1, 23));
+});
+
+test("kısayol sınıra göre kapanır, şu an adıma uyar", () => {
+  const now = new Date(2026, 2, 5, 12);
+  const min = { day: day(2026, 2, 5), time: null };
+  assert.equal(isShortcutDisabled("Yesterday", now, min), true);
+  assert.equal(isShortcutDisabled("Last7Days", now, min), false);
+  assert.equal(isShortcutDisabled("Yesterday", now, { day: null, time: null }), false);
+  assert.deepEqual(snapTime({ hours: 14, minutes: 37 }, 15), { hours: 14, minutes: 30 });
+  assert.deepEqual(snapTime({ hours: 14, minutes: 37 }), { hours: 14, minutes: 37 });
+  assert.deepEqual(snapTime({ hours: 14, minutes: 37 }, 15, { hours: 14, minutes: 32 }), { hours: 14, minutes: 45 });
+  assert.deepEqual(snapTime({ hours: 14, minutes: 55 }, 30, { hours: 14, minutes: 50 }), { hours: 15, minutes: 0 });
 });

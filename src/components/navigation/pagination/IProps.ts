@@ -1,7 +1,10 @@
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
 
 interface IProps extends Omit<ViewProps, "children" | "style"> {
-  currentPage: number;
+  /** Makes the component controlled. */
+  currentPage?: number;
+  /** Initial page when uncontrolled. @default 1 */
+  defaultCurrent?: number;
   totalRecords: number;
   /** @default 10 */
   perPage?: number;
@@ -12,7 +15,7 @@ interface IProps extends Omit<ViewProps, "children" | "style"> {
   /** Buttons of the first and last page. Shown when there is room for the page numbers. @default true */
   showFirstLast?: boolean;
   loading?: boolean;
-  onChange: (currentPage: number, perPage: number) => void;
+  onChange?: (currentPage: number, perPage: number) => void;
   config?: {
     /** @default "tr" */
     locale?: Intl.LocalesArgument;

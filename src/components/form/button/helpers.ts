@@ -11,6 +11,8 @@ export type ButtonRole = {
   subtle: string;
   subtlePressed: string;
   subtleText: string;
+  /** Dolu zemindeki metin; verilmezse `ButtonTones.onSolid`. */
+  onSolid?: string;
 };
 
 export type ButtonTones = {
@@ -34,8 +36,8 @@ export const resolveColors = (
     return {
       background: pressed ? role.solidPressed : role.solid,
       border: TRANSPARENT,
-      text: tones.onSolid,
-      icon: tones.onSolid,
+      text: role.onSolid ?? tones.onSolid,
+      icon: role.onSolid ?? tones.onSolid,
     };
   }
 

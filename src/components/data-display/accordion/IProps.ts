@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
 
-export type AccordionIndicator = "chevron" | "plus" | "plus-minus";
+export type AccordionIndicator = "chevron" | "plus" | "plus-minus" | "chevron-close";
 
 export interface IAccordionItem {
   key: string;

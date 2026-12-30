@@ -61,3 +61,23 @@ test("upperCase metni büyütür", async () => {
   await render(<Button upperCase>save</Button>);
   expect(screen.getByText("SAVE")).toBeTruthy();
 });
+
+test("yalnız ikon gösteren butonun adı metninden gelir", async () => {
+  await render(
+    <Button shape="circle" icon={{ element: <Icon icon="Add" /> }}>
+      Ekle
+    </Button>,
+  );
+  expect(screen.getByRole("button", { name: "Ekle" })).toBeTruthy();
+});
+
+test("Button.Group köşeleri border ayarına uyar", async () => {
+  await render(
+    <Button.Group border={{ radius: "12" }}>
+      <Button>Bir</Button>
+      <Button>İki</Button>
+    </Button.Group>,
+  );
+  const first = styleOf(screen.getByRole("button", { name: "Bir" }));
+  expect([first.borderTopLeftRadius, first.borderRadius]).toEqual([12, 0]);
+});

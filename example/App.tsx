@@ -31,7 +31,7 @@ export default function App() {
 
   return (
     <HarProvider theme={dark ? "dark" : "light"}>
-      <LoadingProvider>
+      <LoadingProvider locale="en">
         <NotificationProvider locale="en">
           <Showcase dark={dark} onToggle={() => setDark((value) => !value)} />
         </NotificationProvider>

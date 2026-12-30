@@ -60,6 +60,12 @@ const Table = <T extends object>({
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<Sort<T>>();
   const [perPage, setPerPage] = useState(pagination?.perPage ?? data.length);
+  const [appliedPerPage, setAppliedPerPage] = useState(pagination?.perPage);
+  // Uygulama sayfa boyunu değiştirince iç değerin yerini alır
+  if (appliedPerPage !== pagination?.perPage) {
+    setAppliedPerPage(pagination?.perPage);
+    setPerPage(pagination?.perPage ?? data.length);
+  }
   // states -> Selection; başka sayfadaki öğeler de burada kalır
   const [selected, setSelected] = useState<T[]>(previousSelections ?? []);
   const [appliedKeys, setAppliedKeys] = useState(previousKeys);

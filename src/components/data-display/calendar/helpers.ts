@@ -141,7 +141,12 @@ export const getTimeOffset = (date: Date, cellHeight: number = CELL_HEIGHT) =>
 export const eventsInRange = <T extends CalendarEvent>(data: T[], rangeStart: number, rangeEnd: number) =>
   data
     .map((event, originalIndex) => ({ event, originalIndex }))
-    .filter(({ event }) => event.start.getTime() <= rangeEnd && event.end.getTime() >= rangeStart)
+    // Tam gece yarısı biten etkinlik ertesi güne taşmaz
+    .filter(
+      ({ event }) =>
+        event.start.getTime() <= rangeEnd &&
+        (event.end.getTime() > rangeStart || event.start.getTime() >= rangeStart),
+    )
     .sort((a, b) => a.event.start.getTime() - b.event.start.getTime());
 
 export const computeEventLayout = <T>(

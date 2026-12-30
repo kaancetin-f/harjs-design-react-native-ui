@@ -59,3 +59,21 @@ test("yıl listesinden yıl seçilir, Temizle değeri boşaltır", async () => {
   await press("Temizle");
   expect(onChange).toHaveBeenCalledWith("");
 });
+
+test("değer undefined olunca alan boşalır", async () => {
+  const field = (value?: string) => <DatePicker label="Gün" value={value} onChange={() => {}} />;
+  const { rerender } = await render(field());
+  await rerender(field("2026-12-15T00:00:00.000Z"));
+  expect(screen.getByText("15.12.2026")).toBeTruthy();
+  await rerender(field());
+  expect(screen.queryByText("15.12.2026")).toBeNull();
+});
+
+test("sınırdan önceki kısayol seçilemez", async () => {
+  const now = new Date();
+  const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10);
+  await render(<DatePicker label="Gün" min={today} />);
+  await open("Gün");
+  expect(screen.getByRole("button", { name: "Dün" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Bugün" })).not.toBeDisabled();
+});

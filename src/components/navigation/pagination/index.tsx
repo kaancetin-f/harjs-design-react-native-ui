@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import type IProps from "./IProps";
 import { iconSize } from "../../../assets/tokens/scale";
+import useControlled from "../../../libs/core/application/hooks/useControlled";
 import useLocale from "../../../libs/core/application/hooks/useLocale";
 import PaginationEN from "../../../libs/core/application/locales/pagination/en";
 import PaginationTR from "../../../libs/core/application/locales/pagination/tr";
@@ -15,6 +16,7 @@ import useStyles, { WIDE } from "./styles";
 
 const Pagination: React.FC<IProps> = ({
   currentPage,
+  defaultCurrent = 1,
   totalRecords,
   perPage = 10,
   showTotal = true,
@@ -35,11 +37,12 @@ const Pagination: React.FC<IProps> = ({
   // hooks
   const styles = useStyles();
   const t = useLocale(config?.locale, PaginationTR, PaginationEN);
+  const [current, setCurrent] = useControlled(currentPage, defaultCurrent);
 
   // variables
   const allLabel = t("Pagination.PerPage.All");
   const pageCount = Math.ceil(totalRecords / perPage);
-  const active = clampPage(currentPage, pageCount);
+  const active = clampPage(current, pageCount);
   const records = getRecordRange(active, perPage, totalRecords);
   const wide = width >= WIDE;
 
@@ -49,8 +52,13 @@ const Pagination: React.FC<IProps> = ({
   _rootStyle.push(style);
 
   // methods
+  const change = (page: number, nextPerPage: number) => {
+    setCurrent(page);
+    onChange?.(page, nextPerPage);
+  };
+
   const goTo = (page: number) => {
-    if (!loading && page !== active && page >= 1 && page <= pageCount) onChange(page, perPage);
+    if (!loading && page !== active && page >= 1 && page <= pageCount) change(page, perPage);
   };
 
   const submitJump = () => {
@@ -99,7 +107,7 @@ const Pagination: React.FC<IProps> = ({
               accessibilityState={{ selected: option.value === perPage }}
               icon={option.value === perPage ? { element: <Icon icon="Check" />, position: "end" } : undefined}
               onPress={() => {
-                if (option.value !== perPage) onChange(1, Number(option.value));
+                if (option.value !== perPage) change(1, Number(option.value));
               }}
             >
               {option.text}

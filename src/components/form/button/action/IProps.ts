@@ -12,6 +12,10 @@ interface IProps extends Pick<IButtonProps, "color" | "size" | "upperCase" | "ic
   _color?: Color;
   /** Icon of the trigger; three dots when it is empty. */
   _icon?: Icon;
+  config?: {
+    /** @default "tr" */
+    locale?: Intl.LocalesArgument;
+  };
 }
 
 export default IProps;

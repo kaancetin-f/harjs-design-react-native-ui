@@ -23,3 +23,16 @@ test("grupsuz radio da çalışır", async () => {
   await fireEvent.press(screen.getByRole("radio"));
   expect(screen.getByRole("radio")).toBeChecked();
 });
+
+test("grubun değeri undefined olunca seçim kalkar", async () => {
+  const group = (value?: string) => (
+    <Radio.Group value={value} onChange={() => {}}>
+      <Radio value="a" label="A" />
+    </Radio.Group>
+  );
+  const { rerender } = await render(group());
+  await fireEvent.press(screen.getByRole("radio", { name: "A" }));
+  await rerender(group("a"));
+  await rerender(group());
+  expect(screen.getByRole("radio", { name: "A" })).not.toBeChecked();
+});

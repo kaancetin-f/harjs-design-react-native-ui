@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type IProps from "./IProps";
+import useCleared from "../../../../libs/core/application/hooks/useCleared";
 import BaseInput from "../BaseInput";
 import { formatTyped, getSeparators } from "../helpers";
 
@@ -24,6 +25,9 @@ const FormattedDecimal: React.FC<IProps> = ({
 
   // states
   const [text, setText] = useState(format(value ?? defaultValue));
+
+  // hooks
+  useCleared(value, () => setText(format(defaultValue)));
 
   // variables
   const raw = formatTyped(text, separators, maximum).raw;

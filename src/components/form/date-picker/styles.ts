@@ -8,7 +8,9 @@ export const TIME_ROW = controlSize.lg;
 const useStyles = createStyles((theme) => ({
   ...viewStyles({
     range: { flex: 1, flexDirection: "row", alignItems: "center", gap: space[8] },
-    sheet: { paddingHorizontal: space[16], paddingBottom: space[16], gap: space[16] },
+    sheet: { flexShrink: 1 },
+    scroll: { flexGrow: 0, flexShrink: 1 },
+    scrollContent: { paddingHorizontal: space[16], gap: space[16] },
     shortcuts: { flexGrow: 0, marginHorizontal: -space[16] },
     shortcutsContent: { paddingHorizontal: space[16], gap: space[8] },
     header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: space[40] },
@@ -54,7 +56,7 @@ const useStyles = createStyles((theme) => ({
     clock: { flexDirection: "row", gap: space[8], height: size[288] },
     column: { flex: 1, gap: space[4] },
     time: { height: TIME_ROW, alignItems: "center", justifyContent: "center", borderRadius: radius[8] },
-    footer: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+    footer: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: space[16] },
   }),
   ...textStyles({
     value: { color: theme.color.textPrimary, ...theme.font("interface", "default"), flexShrink: 1 },

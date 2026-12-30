@@ -19,10 +19,18 @@ test("tür verilmediyse uzantıdan bulunur", () => {
   assert.equal(getFileError({ uri: "x", name: "a.png" }, rules), undefined);
 });
 
-test("mergeFiles aynı adı atlar, tekli seçimde listeyi değiştirir", () => {
+test("mergeFiles aynı dosyayı atlar, tekli seçimde listeyi değiştirir", () => {
   const [a, b] = [file("a"), file("b")];
   assert.deepEqual(mergeFiles([a], [file("a", 99), b, b], true), [a, b]);
   assert.deepEqual(mergeFiles([a], [b, a], false), [b]);
   assert.equal(getFileState("uploading", "size"), "error");
   assert.equal(getFileState(undefined, undefined), "ready");
+});
+
+test("aynı adlı farklı dosya sıra numarasıyla eklenir", () => {
+  const added = mergeFiles([file("a.png")], [{ uri: "file:///2/a.png", name: "a.png" }], true);
+  assert.deepEqual(
+    added.map(({ name }) => name),
+    ["a.png", "a (1).png"],
+  );
 });

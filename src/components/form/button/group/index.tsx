@@ -10,8 +10,7 @@ import { radius, stroke } from "../../../../assets/tokens/primitives";
 const styles = StyleSheet.create({
   root: { flexDirection: "row", alignSelf: "flex-start", maxWidth: "100%" },
   item: { marginLeft: -stroke[1], borderRadius: radius[0] },
-  first: { marginLeft: 0, borderTopLeftRadius: radius[4], borderBottomLeftRadius: radius[4] },
-  last: { borderTopRightRadius: radius[4], borderBottomRightRadius: radius[4] },
+  first: { marginLeft: 0 },
 });
 
 const ButtonGroup: React.FC<Props> = ({
@@ -26,6 +25,7 @@ const ButtonGroup: React.FC<Props> = ({
   const _groupStyle: StyleProp<ViewStyle>[] = [styles.root as ViewStyle, style];
 
   // variables
+  const corner = radius[groupProps.border?.radius ?? "4"];
   const buttons = React.Children.toArray(children).filter((child): child is ReactElement<IButtonProps> =>
     React.isValidElement(child),
   );
@@ -40,8 +40,12 @@ const ButtonGroup: React.FC<Props> = ({
           ...button.props,
           style: [
             styles.item as ViewStyle,
-            index === 0 ? (styles.first as ViewStyle) : undefined,
-            index === buttons.length - 1 ? (styles.last as ViewStyle) : undefined,
+            index === 0
+              ? { ...(styles.first as ViewStyle), borderTopLeftRadius: corner, borderBottomLeftRadius: corner }
+              : undefined,
+            index === buttons.length - 1
+              ? { borderTopRightRadius: corner, borderBottomRightRadius: corner }
+              : undefined,
             button.props.style,
           ],
         }),

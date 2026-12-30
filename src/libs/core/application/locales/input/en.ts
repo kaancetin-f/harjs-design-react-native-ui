@@ -3,6 +3,7 @@ import type IInputLocale from "./IInputLocale";
 const InputEN: IInputLocale = {
   "Input.Password.Show": "Show password",
   "Input.Password.Hide": "Hide password",
+  "Input.Phone.Country": "Country code",
   "Input.Tags.Label": "Tags",
   "Input.Tags.Delete": "Remove {0}",
   "Input.Tags.Clear": "Clear all tags",

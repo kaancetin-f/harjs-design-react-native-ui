@@ -42,6 +42,7 @@ const Upload: React.FC<Props> = ({
 }) => {
   // states
   const [requests, setRequests] = useState<UploadProgress>({});
+  const [pickFailed, setPickFailed] = useState(false);
 
   // hooks
   const theme = useTheme();
@@ -111,6 +112,7 @@ const Upload: React.FC<Props> = ({
     // Seçici açılırken ikinci dokunma ikinci bir pencere açmaz
     if (_picking.current) return;
     _picking.current = true;
+    setPickFailed(false);
     try {
       const result = await onPick();
       const picked = result ? (Array.isArray(result) ? result : [result]) : [];
@@ -124,6 +126,9 @@ const Upload: React.FC<Props> = ({
       if (!multiple) setRequests({});
       emit(next);
       if (onRequest) added.filter((file) => !errorOf(file)).forEach((file) => void request(file));
+    } catch {
+      // Seçici açılamadı ya da izin verilmedi
+      setPickFailed(true);
     } finally {
       _picking.current = false;
     }
@@ -185,7 +190,7 @@ const Upload: React.FC<Props> = ({
           {items.length > 0 ? <List type={type} direction={direction} items={items} {...actions} /> : null}
         </>
       )}
-      <ValidationText text={validation?.text} />
+      <ValidationText text={validation?.text ?? (pickFailed ? t("Upload.Error.Pick") : undefined)} />
     </View>
   );
 };

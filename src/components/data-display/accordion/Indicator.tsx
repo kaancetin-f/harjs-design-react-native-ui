@@ -1,9 +1,10 @@
 import React from "react";
+import { View } from "react-native";
 import type { ViewStyle } from "react-native";
 import Animated, { useReducedMotion } from "react-native-reanimated";
 import type { AccordionIndicator } from "./IProps";
 import { Icon } from "../../icons";
-import useStyles, { ICON, motion } from "./styles";
+import useStyles, { ICON, motion, reveal } from "./styles";
 
 type IndicatorProps = { type: AccordionIndicator; open: boolean; color: string };
 
@@ -28,6 +29,21 @@ const Indicator: React.FC<IndicatorProps> = ({ type, open, color }) => {
           ]}
         />
       </Animated.View>
+    );
+  }
+
+  if (type === "chevron-close") {
+    // Kapalıyken çarpının yalnız üst yarısı görünür ve aşağı bakan ok gibi durur; açılınca tamamı görünür
+    return (
+      <View aria-hidden style={styles.indicator}>
+        <Animated.View
+          style={[styles.clip, { height: open ? ICON : ICON / 2 }, reducedMotion ? undefined : (reveal as ViewStyle)]}
+        >
+          <View style={styles.indicator}>
+            <Icon icon="X" size={ICON} color={color} />
+          </View>
+        </Animated.View>
+      </View>
     );
   }
 

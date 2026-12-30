@@ -3,6 +3,7 @@ import type IInputLocale from "./IInputLocale";
 const InputTR: IInputLocale = {
   "Input.Password.Show": "Parolayı göster",
   "Input.Password.Hide": "Parolayı gizle",
+  "Input.Phone.Country": "Ülke kodu",
   "Input.Tags.Label": "Etiketler",
   "Input.Tags.Delete": "{0} etiketini sil",
   "Input.Tags.Clear": "Tüm etiketleri temizle",

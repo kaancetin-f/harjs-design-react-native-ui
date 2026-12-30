@@ -39,3 +39,10 @@ test("quick jumper goes to a valid page once and restores the rest", async () =>
   await fireEvent(input, "submitEditing");
   expect(screen.getByDisplayValue("1")).toBeTruthy();
 });
+
+test("uncontrolled: starts at defaultCurrent and moves by itself", async () => {
+  await render(<Pagination defaultCurrent={2} totalRecords={30} config={config} />);
+  expect(screen.getByText("2 / 3")).toBeTruthy();
+  await fireEvent.press(screen.getByRole("button", { name: /next/i }));
+  expect(screen.getByText("3 / 3")).toBeTruthy();
+});
