@@ -4,5 +4,5 @@ module.exports = {
   resolver: "react-native-reanimated/jest/resolver.js",
   testMatch: ["<rootDir>/src/**/*.test.tsx"],
   setupFiles: ["<rootDir>/jest.setup.cjs"],
-  transformIgnorePatterns: ["node_modules/(?!(@react-native|react-native|react-native-.*)/)"],
+  transformIgnorePatterns: ["node_modules/(?!(@react-native|react-native|react-native-.*|@harjs)/)"],
 };

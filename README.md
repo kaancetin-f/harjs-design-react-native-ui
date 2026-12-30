@@ -47,7 +47,14 @@ The design uses Inter and JetBrains Mono. Components fall back to the system fon
 
 ## Components
 
-Button, Typography, Spinner and Icon. The rest follow in waves.
+- **Form:** Button, Button.Group
+- **Layout:** Box, Row, Column, Flex, Grid
+- **Data display:** Accordion, Avatar, Badge, Card, Chip, Divider, Empty State, Paper, Tabs, Timeline, Typography
+- **Feedback:** Alert, Progress, Skeleton, Spinner
+- **Charts:** Pie
+- **Icons:** Icon
+
+The rest follow in waves.
 
 ## Example app
 
