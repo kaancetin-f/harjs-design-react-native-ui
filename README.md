@@ -70,7 +70,7 @@ The design uses Inter and JetBrains Mono. Components fall back to the system fon
 
 ## Components
 
-- **Form:** Button, Button.Group, Button.Action, Button.Split, Checkbox, Input (Decimal, FormattedDecimal, Phone, Pin, Tags, Textarea), Radio, Rating, Search Field, Segmented Control, Select, Slider, Switch
+- **Form:** Button, Button.Group, Button.Action, Button.Split, Checkbox, Date Picker, Input (Decimal, FormattedDecimal, Phone, Pin, Tags, Textarea), Radio, Rating, Search Field, Segmented Control, Select, Slider, Switch, Upload
 - **Layout:** Box, Row, Column, Flex, Grid
 - **Data display:** Accordion, Avatar, Badge, Card, Chip, Divider, Empty State, Paper, Tabs, Timeline, Typography
 - **Feedback:** Alert, Drawer, Loading, Modal, Notification, Popover, Popup Confirm, Progress, Skeleton, Spinner, Toggle Tip

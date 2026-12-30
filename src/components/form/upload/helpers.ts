@@ -1,0 +1,43 @@
+import { getMimeType } from "../../../libs/infrastructure/shared/FILE.ts";
+import type { MimeTypes, UploadFile, UploadFileStatus } from "../../../libs/infrastructure/types";
+
+export type FileError = "type" | "size";
+export type FileState = "ready" | "uploading" | "success" | "error";
+
+const MEGABYTE = 1024 * 1024;
+
+export const formatFileSize = (bytes: number): string => {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < MEGABYTE) return `${(bytes / 1024).toFixed(bytes < 10 * 1024 ? 2 : 1)} KB`;
+  return `${(bytes / MEGABYTE).toFixed(1)} MB`;
+};
+
+export const getFileError = (
+  file: UploadFile,
+  { allowedTypes, maxSize }: { allowedTypes?: MimeTypes[]; maxSize?: number },
+): FileError | undefined => {
+  if (allowedTypes && !(allowedTypes as string[]).includes(getMimeType(file))) return "type";
+  if (maxSize && file.size !== undefined && file.size > maxSize * MEGABYTE) return "size";
+  return undefined;
+};
+
+/** Çoklu seçimde aynı adlı dosya ikinci kez eklenmez; ilerleme dosya adıyla izlenir. */
+export const mergeFiles = (current: UploadFile[], picked: UploadFile[], multiple: boolean): UploadFile[] => {
+  const base = multiple ? current : [];
+  const names = new Set(base.map((file) => file.name));
+  const unique = picked.filter((file) => {
+    if (names.has(file.name)) return false;
+    names.add(file.name);
+    return true;
+  });
+  return [...base, ...(multiple ? unique : unique.slice(0, 1))];
+};
+
+export const getFileState = (status: UploadFileStatus | undefined, error: FileError | undefined): FileState =>
+  error ? "error" : (status ?? "ready");
+
+/** Yardım metnindeki kısa tür adı: "image/svg+xml" yerine SVG. */
+export const getTypeLabel = (type: MimeTypes): string => {
+  const name = type.split("/")[1].split("+")[0];
+  return (name.includes(".") ? name.slice(name.lastIndexOf(".") + 1) : name).toUpperCase();
+};

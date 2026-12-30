@@ -8,6 +8,7 @@ import Feedback from "./sections/Feedback";
 import Form from "./sections/Form";
 import Inputs from "./sections/Inputs";
 import Layout from "./sections/Layout";
+import Pickers from "./sections/Pickers";
 import Overlays from "./sections/Overlays";
 
 const TABS = [
@@ -18,6 +19,7 @@ const TABS = [
   { title: "Overlays", content: <Overlays /> },
   { title: "Form", content: <Form /> },
   { title: "Inputs", content: <Inputs /> },
+  { title: "Pickers", content: <Pickers /> },
 ];
 
 export default function App() {

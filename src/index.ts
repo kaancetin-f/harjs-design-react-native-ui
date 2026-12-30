@@ -4,6 +4,7 @@ import Pie from "./components/charts/pie";
 // Form Elements
 import Button from "./components/form/button";
 import Checkbox from "./components/form/checkbox";
+import DatePicker from "./components/form/date-picker";
 import Input from "./components/form/input";
 import Radio from "./components/form/radio";
 import Rating from "./components/form/rating";
@@ -12,6 +13,7 @@ import SegmentedControl from "./components/form/segmented-control";
 import Select from "./components/form/select";
 import Slider from "./components/form/slider";
 import Switch from "./components/form/switch";
+import Upload from "./components/form/upload";
 
 // Data Display
 import Accordion from "./components/data-display/accordion";
@@ -51,22 +53,23 @@ import { useConfirm, useLoading, useNotification, useTheme, useValidation } from
 export { Pie };
 
 // Form Elements
-export { Button, Checkbox, Input, Radio, Rating, SearchField, SegmentedControl, Select, Slider, Switch };
+export {
+  Button,
+  Checkbox,
+  DatePicker,
+  Input,
+  Radio,
+  Rating,
+  SearchField,
+  SegmentedControl,
+  Select,
+  Slider,
+  Switch,
+  Upload,
+};
 
 // Data Display
-export {
-  Accordion,
-  Avatar,
-  Badge,
-  Card,
-  Chip,
-  Divider,
-  EmptyState,
-  Paper,
-  Tabs,
-  Timeline,
-  Typography,
-};
+export { Accordion, Avatar, Badge, Card, Chip, Divider, EmptyState, Paper, Tabs, Timeline, Typography };
 
 // Feedback
 export { Alert, Drawer, Loading, Modal, Popover, Progress, Skeleton, Spinner, ToggleTip };
